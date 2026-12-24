@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Maison Vérane | Flowers, delivered</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="../shop.css">
+<style>
+:root{--ink:#1d2420;--paper:#fff;--muted:#626a65;--line:#e1e3de;--accent:#27453a;--on:#fff;--stone:#eeede8}
+body{font:17px/1.65 Figtree,"Segoe UI",sans-serif;background:var(--paper);color:var(--ink)}
+h1,h2,h3,.logo{font-family:Newsreader,Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.01em}
+header.bar.solid{background:var(--paper);box-shadow:0 1px 0 var(--line)}.logo{font-size:27px}
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;background:var(--stone);display:flex;align-items:center}
+.hero img{position:absolute;inset:-4% -2%;width:104%;height:108%;object-position:18% bottom;animation:settle 2.4s cubic-bezier(.2,.7,.2,1) both}@keyframes settle{from{scale:1.08}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#eeede8f2 0,#eeede8b3 32%,#eeede800 56%)}
+.hero .w{position:relative;z-index:1}
+h1{font-size:clamp(46px,6vw,88px);max-width:11ch}.hero p{font-size:20px;max-width:38ch;margin:24px 0 32px}
+.hero .solidbtn{display:inline-block}
+section{padding-block:clamp(72px,10vw,136px)}
+h2{font-size:clamp(34px,4.4vw,58px)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:44px;flex-wrap:wrap}
+.filters{display:flex;gap:8px;flex-wrap:wrap}.filters button{background:none;border:1px solid var(--line);border-radius:6px;padding:9px 18px;cursor:pointer;color:inherit}.filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.card{cursor:pointer;background:none;border:0;text-align:left;color:inherit;padding:0;width:100%}
+.card .photo{display:block;overflow:hidden;border-radius:4px}.card img{aspect-ratio:4/5;transition:scale .9s cubic-bezier(.2,.7,.2,1)}.card:hover img{scale:1.05}
+.card h3{font-size:25px;margin-top:16px}.card span{color:var(--muted)}
+.split{display:grid;grid-template-columns:1.1fr 1fr;background:var(--stone)}
+.split figure{overflow:hidden;min-height:420px}.split figure img{height:100%}
+.split div{align-self:center;padding:72px clamp(28px,6vw,96px)}.split p{max-width:44ch;margin-top:20px;color:var(--muted)}
+.visit figure{overflow:hidden;border-radius:4px;aspect-ratio:21/9}.visit figure img{height:120%}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:36px}.facts h3{font-size:24px;margin-bottom:6px}.facts p{color:var(--muted)}
+footer{border-top:1px solid var(--line);padding-block:40px}
+#product{width:min(920px,100% - 32px);border-radius:8px;overflow:hidden}
+#product[open]{display:grid;grid-template-columns:1fr 1fr;animation:pop .35s cubic-bezier(.2,.7,.2,1)}@keyframes pop{from{opacity:0;scale:.97}}
+#product>img{height:100%;max-height:80vh}#product>div{padding:28px 32px;display:grid;gap:16px;align-content:center;position:relative}#product .x{position:absolute;top:14px;right:18px}#product h2{font-size:36px}#product p{color:var(--muted)}
+.sizes{display:grid;gap:8px;border:0;padding:0}.sizes label{display:block;cursor:pointer}.sizes input{position:absolute;opacity:0}
+.sizes span{display:flex;justify-content:space-between;border:1px solid var(--line);border-radius:6px;padding:12px 16px}.sizes input:checked+span{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.sizes input:focus-visible+span{outline:2px solid var(--accent)}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.split,.facts{grid-template-columns:1fr}.visit figure{aspect-ratio:4/3}}
+@media(max-width:700px){#product[open]{display:block;overflow:auto}#product>img{height:38vh}.hero{align-items:flex-end}.hero .w{padding-bottom:8vh}.hero::after{background:linear-gradient(#eeede800 38%,#eeede8 48%)}.hero img{inset:0 0 auto;width:100%;height:48%;object-position:74% center}}
+
+.stage{position:relative;height:100svh;min-height:640px;overflow:hidden;background:var(--stage);transition:background-color 1s cubic-bezier(.6,0,.2,1);touch-action:pan-y}
+.slide{position:absolute;inset:0;pointer-events:none;visibility:hidden;transition:visibility 0s 1.1s}
+.slide.on{pointer-events:auto;visibility:visible;transition:none;z-index:2}.slide.was{z-index:1}
+.slide .say>*{opacity:0;translate:0 34px;transition:opacity .5s,translate .7s cubic-bezier(.2,.7,.2,1)}
+.slide.on .say>*{opacity:1;translate:0;transition-delay:.35s}.slide.on .say>*:nth-child(2){transition-delay:.45s}.slide.on .say>*:nth-child(3){transition-delay:.55s}.slide.on .say>*:nth-child(4){transition-delay:.65s}
+.hero-img{position:absolute;opacity:0;transform:translate3d(0,22vh,0) rotate(-22deg) scale(.7);transition:transform 1.2s cubic-bezier(.18,.8,.2,1),opacity .5s;translate:calc(var(--mx,0) * -26px) calc(var(--my,0) * -18px);filter:drop-shadow(0 40px 34px #0006)}
+.slide.on .hero-img{opacity:1;transform:none}.slide.was .hero-img{transform:translate3d(0,-26vh,0) rotate(18deg) scale(.82);opacity:0}
+.dots{position:absolute;left:50%;bottom:26px;translate:-50% 0;z-index:4;display:flex;gap:8px}
+.dots button{background:none;border:0;border-top:2px solid currentColor;opacity:.4;color:inherit;padding:10px 6px 0;min-width:96px;cursor:pointer;font:inherit;font-size:14px}.dots button[aria-current=true]{opacity:1}
+
+.stage{--stage:#b9bfae;color:#14211a}
+.word{position:absolute;left:0;right:0;top:13%;text-align:center;font-family:Newsreader,Georgia,serif;font-size:clamp(90px,21vw,330px);line-height:.9;letter-spacing:-.04em;color:#fbf8f1;white-space:nowrap;opacity:0;translate:calc(var(--mx,0) * 40px) 60px;transition:opacity .6s,translate 1.1s cubic-bezier(.18,.8,.2,1)}
+.slide.on .word{opacity:1;translate:calc(var(--mx,0) * 40px) 0}
+.stage .hero-img{width:auto;height:76%;left:50%;margin-left:calc(var(--half) * -1);bottom:7%;--half:calc(38svh * var(--ar))}
+.stage .hero-img{filter:drop-shadow(0 30px 40px #0004);transform-origin:50% 100%}
+.stage .hero-img{transform:translate3d(0,14vh,0) scale(.86)}.stage .slide.on .hero-img{transform:none}.stage .slide.was .hero-img{transform:translate3d(-30vw,0,0) rotate(-6deg) scale(.9)}
+.say{position:absolute;left:max(24px,calc(50% - 600px));bottom:84px;width:min(30%,340px);z-index:3}
+.say h1,.say h2{font-size:clamp(28px,2.8vw,42px);max-width:none;margin:0 0 10px}.say p{font-size:16px;margin:0 0 18px;max-width:34ch}
+.say .kicker{display:block;font-weight:600;margin-bottom:8px}
+.say .order{background:#14211a;color:#fff;border:0;border-radius:99px;padding:13px 26px;font-weight:600;cursor:pointer}
+.fall{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3}
+@media(max-width:760px){.word{top:15%;font-size:30vw}.stage .hero-img{height:auto;width:92vw;left:4vw;margin:0;bottom:36%}.say{left:24px;right:24px;width:auto;bottom:78px}.say p{display:none}.dots button{min-width:0;width:64px;font-size:0}}
+@media(prefers-reduced-motion:reduce){.slide,.slide *{transition:none!important}}
+
+@property --c1{syntax:"<color>";inherits:true;initial-value:#888}
+@property --c2{syntax:"<color>";inherits:true;initial-value:#888}
+@property --c3{syntax:"<color>";inherits:true;initial-value:#888}
+.stage{transition:--c1 1.1s,--c2 1.1s,--c3 1.1s;background:radial-gradient(75% 90% at 68% 46%,var(--c1),transparent 70%),linear-gradient(135deg,var(--c2),var(--c3))}
+.stage::before,.stage::after{content:"";position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;mix-blend-mode:screen;animation:aurora 11s ease-in-out infinite alternate}
+.stage::before{width:52vw;height:52vw;left:-12vw;bottom:-20vw;background:var(--c1);opacity:.55}
+.stage::after{width:38vw;height:38vw;right:-8vw;top:-14vw;background:var(--c1);opacity:.6;animation-delay:-5s}
+@keyframes aurora{to{transform:translate3d(9vw,-7vh,0) scale(1.25)}}
+@media(prefers-reduced-motion:reduce){.stage::before,.stage::after{animation:none}}
+.stage{--c1:#ffd27a;--c2:#ff5f9e;--c3:#6a3df0;color:#fff}
+.stage~*{color:inherit}header.bar:not(.solid){color:#fff}
+.word{color:#fff;text-shadow:0 20px 60px #3a0f5a40}
+.say{color:#fff;text-shadow:0 2px 18px #2a0a4a66}.say .order{background:#fff;color:#4b1b7a;text-shadow:none;box-shadow:0 14px 44px -8px #ffffffaa}
+#shop{width:100%;padding-inline:max(24px,calc(50% - 600px));background:linear-gradient(180deg,#fff1f6,#fff7e8 50%,#eefaf4)}
+.card .photo{box-shadow:0 30px 60px -34px var(--glow,#ff5f9e);transition:box-shadow .4s,translate .4s}.card:hover .photo{translate:0 -10px;box-shadow:0 44px 80px -26px var(--glow,#ff5f9e)}
+[data-name="Quiet White"]{--glow:#22b893}[data-name="Open Meadow"]{--glow:#6a3df0}[data-name="Apricot Ranunculus"]{--glow:#ff8a5c}
+.filters button[aria-pressed=true]{background:linear-gradient(100deg,#ff5f9e,#6a3df0);border-color:transparent}
+.split{background:linear-gradient(125deg,#0b4f6c,#1d8f79);color:#fff}.split p{color:#dff7ee}
+footer{background:linear-gradient(100deg,#6a3df0,#ff5f9e,#ffb35c);color:#fff;border:0}
+#choose{background:linear-gradient(100deg,#ff5f9e,#6a3df0)}
+</style>
+</head>
+<body>
+<header class="bar"><div class="w"><a class="logo" href="#">Maison Vérane</a><nav><a href="#shop">Shop</a><a href="#atelier">Atelier</a><a href="#visit">Visit</a><button type="button" data-open-cart>Bag (<span data-count>0</span>)</button></nav></div></header>
+<main>
+<div class="stage" data-stage>
+  <article class="slide on" data-slide data-colors="#ffd27a,#ff5f9e,#6a3df0">
+    <div class="word" aria-hidden="true">Meadow</div>
+    <img class="hero-img" style="--ar:1.054" src="../img/cut/f-meadow.webp" alt="Open Meadow">
+    <div class="say"><span class="kicker">From $70</span><h1>Open Meadow</h1><p>A loose and colourful gathering of the week's stems, delivered on the day you choose.</p><div data-name="Open Meadow" data-price="70" data-img="../img/gen/f-meadow.jpg"><button type="button" class="order" data-add>Add to bag</button></div></div>
+  </article>
+  <article class="slide" data-slide data-colors="#ffe29a,#ff8a5c,#e0356f">
+    <div class="word" aria-hidden="true">Apricot</div>
+    <img class="hero-img" style="--ar:1.05" src="../img/cut/f-ranunculus.webp" alt="Apricot Ranunculus">
+    <div class="say"><span class="kicker">From $75</span><h2>Apricot Ranunculus</h2><p>Layered ranunculus in a small stoneware vase, warm enough to brighten a desk.</p><div data-name="Apricot Ranunculus" data-price="75" data-img="../img/gen/f-ranunculus.jpg"><button type="button" class="order" data-add>Add to bag</button></div></div>
+  </article>
+  <article class="slide" data-slide data-colors="#d6fff0,#22b893,#0b4f6c">
+    <div class="word" aria-hidden="true">Ivory</div>
+    <img class="hero-img" style="--ar:1.1" src="../img/cut/f-white.webp" alt="Quiet White">
+    <div class="say"><span class="kicker">From $110</span><h2>Quiet White</h2><p>White garden roses in a matte ceramic vase for a dining table or reception.</p><div data-name="Quiet White" data-price="110" data-img="../img/gen/f-white.jpg"><button type="button" class="order" data-add>Add to bag</button></div></div>
+  </article>
+  <div class="fall" data-petals="22" aria-hidden="true"></div>
+  <div class="dots"><button type="button" data-go aria-current="true">Meadow</button><button type="button" data-go aria-current="false">Apricot</button><button type="button" data-go aria-current="false">Ivory</button></div>
+</div>
+
+<section id="shop" class="w">
+  <div class="head"><h2>This season</h2><div class="filters" role="group" aria-label="Filter by colour"><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="pink" aria-pressed="false">Pink</button><button type="button" data-filter="white" aria-pressed="false">White</button><button type="button" data-filter="colour" aria-pressed="false">Colourful</button></div></div>
+  <div class="grid">
+    <article data-tone="pink" data-name="Blush Peony" data-price="85" data-img="../img/gen/f-blush.jpg" data-about="Soft pink peonies wrapped in ivory paper, a generous bouquet for birthdays and thank-you notes."><button type="button" class="card" data-view><span class="photo reveal"><img src="../img/gen/f-blush.jpg" alt="Blush peony bouquet" loading="lazy"></span><h3>Blush Peony</h3><span>From $85</span></button></article>
+    <article data-tone="white" data-name="Quiet White" data-price="110" data-img="../img/gen/f-white.jpg" data-about="White garden roses in a matte ceramic vase that suits a dining table or a reception desk."><button type="button" class="card" data-view><span class="photo reveal"><img src="../img/gen/f-white.jpg" alt="White garden roses in a ceramic vase" loading="lazy"></span><h3>Quiet White</h3><span>From $110</span></button></article>
+    <article data-tone="colour" data-name="Open Meadow" data-price="70" data-img="../img/gen/f-meadow.jpg" data-about="A loose and colourful gathering of the week's stems, arranged in a clear glass vase."><button type="button" class="card" data-view><span class="photo reveal"><img src="../img/gen/f-meadow.jpg" alt="Colourful meadow arrangement" loading="lazy"></span><h3>Open Meadow</h3><span>From $70</span></button></article>
+    <article data-tone="colour" data-name="Apricot Ranunculus" data-price="75" data-img="../img/gen/f-ranunculus.jpg" data-about="Layered apricot ranunculus in a small stoneware vase, warm enough to brighten a desk."><button type="button" class="card" data-view><span class="photo reveal"><img src="../img/gen/f-ranunculus.jpg" alt="Apricot ranunculus in a stoneware vase" loading="lazy"></span><h3>Apricot Ranunculus</h3><span>From $75</span></button></article>
+  </div>
+</section>
+
+<section id="atelier" class="split" style="padding:0"><figure class="reveal"><img src="../img/gen/f-atelier.jpg" alt="Florist trimming stems at a work table" loading="lazy"></figure><div><h2>Made at one long table</h2><p>Every order is composed by one florist from start to finish, using what is at its best that week, so each arrangement keeps its own character.</p></div></section>
+
+<section id="visit" class="visit w">
+  <div class="head"><h2>Visit the shop</h2></div>
+  <figure><img src="../img/gen/f-shop.jpg" alt="Flower shop interior" data-depth="-0.7" loading="lazy"></figure>
+  <div class="facts"><div><h3>Delivery</h3><p>Pick the date at checkout and we will prepare your flowers that morning.</p></div><div><h3>Weddings and events</h3><p>Talk to us early so that we can plan colours and quantities with the season.</p></div><div><h3>Weekly flowers</h3><p>A standing order keeps your office or restaurant looking fresh.</p></div></div>
+</section>
+</main>
+<footer><div class="w"><span class="logo">Maison Vérane</span></div></footer>
+
+<dialog id="product" aria-label="Arrangement"><img src="../img/gen/f-blush.jpg" alt=""><div><button type="button" class="x" data-close aria-label="Close">×</button><h2></h2><p></p><fieldset class="sizes"><label><input type="radio" name="size" value="0" data-label="Classic" checked><span>Classic<b></b></span></label><label><input type="radio" name="size" value="30" data-label="Generous"><span>Generous<b></b></span></label><label><input type="radio" name="size" value="65" data-label="Grand"><span>Grand<b></b></span></label></fieldset><button type="button" class="solidbtn" id="choose">Add to bag</button></div></dialog>
+<dialog id="cart" aria-label="Your bag"><div class="top"><h3>Your bag</h3><button type="button" class="x" data-close aria-label="Close">×</button></div><p id="empty">Your bag is empty. Choose an arrangement to get started.</p><ul id="lines"></ul><div class="foot"><label>Delivery date<input type="date"></label><div class="sum"><span>Total</span><span id="total">$0.00</span></div><button type="button" class="solidbtn" id="checkout" disabled>Place order</button><p id="note" role="status"></p></div></dialog>
+<script type="module" src="../shop.js"></script>
+<script type="module" src="../site.js"></script>
+<script type="module" src="../hero.js"></script>
+<script type="module" src="../petals.js"></script>
+</body>
+</html>
