@@ -1,0 +1,950 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "hotel-segmentation",
+      "file": "research-hotel.html",
+      "title": "Hotel customer segmentation",
+      "topic": "Hospitality research",
+      "status": "Analysis project",
+      "image": "assets/research-reader-first/hotel-v1.webp",
+      "imageAlt": "AI-created conceptual illustration for Hotel customer segmentation; not research evidence",
+      "accent": "#315f70",
+      "lead": "Guest reviews reveal different priorities within the same hotel market. This study grouped Da Nang guests by the service attributes they discussed and how they rated them.",
+      "facts": [
+        [
+          "Data",
+          "74,896 reviews"
+        ],
+        [
+          "Coverage",
+          "458 Da Nang hotels"
+        ],
+        [
+          "Method",
+          "Review analysis + grouping"
+        ]
+      ],
+      "question": "What do guests say about their stay?",
+      "study": "An overall rating can hide different priorities. Review text shows which parts of a stay guests praise or criticize.",
+      "findingTitle": "10 review groups",
+      "finding": "Largest: Minimalists (43.7%).",
+      "use": "Compare comments and attribute results to decide which parts of the guest experience need closer attention.",
+      "limit": "The shares describe this review sample. They do not measure hotel occupancy, market share or revenue.",
+      "visual": {
+        "type": "segments",
+        "title": "Guest groups",
+        "caption": "Reported share of the review sample. Select a group to compare its size.",
+        "items": [
+          [
+            "Minimalists",
+            43.7
+          ],
+          [
+            "Gastronomy",
+            9.7
+          ],
+          [
+            "Explorers",
+            8.3
+          ],
+          [
+            "Hospitality",
+            7.6
+          ],
+          [
+            "Premium",
+            7.1
+          ],
+          [
+            "Homebodies",
+            6.1
+          ],
+          [
+            "Convenience",
+            5.9
+          ],
+          [
+            "Room",
+            4.3
+          ],
+          [
+            "Deal",
+            3.9
+          ],
+          [
+            "Staycation",
+            3.4
+          ]
+        ]
+      },
+      "notes": [
+        [
+          "Dataset",
+          "Project materials report 74,896 Booking.com reviews across 458 Da Nang hotels. This is the dataset for this segmentation study."
+        ],
+        [
+          "Analysis",
+          "Attribute-level sentiment analysis (ABSA), K-means clustering and a Gaussian mixture robustness check. The materials report 108,906 sentences and 148,846 extracted aspect–sentence pairs."
+        ],
+        [
+          "Evidence",
+          "Dataset counts and segment shares are reported in the project materials; they have not been independently verified here."
+        ]
+      ],
+      "sources": [
+        [
+          "Analysis figure",
+          "assets/optimized/hotel-segmentation-fig1-optimized.webp"
+        ],
+        [
+          "Related value framework",
+          "research-hotel-value.html"
+        ]
+      ],
+      "useTitle": "How a hotel could use this"
+    },
+    {
+      "id": "ev-choice",
+      "file": "research-ev.html",
+      "title": "EV choice experiment",
+      "topic": "Consumer research · Vietnam",
+      "status": "CIEMB 2025 manuscript",
+      "image": "assets/research-reader-first/ev-v1.webp",
+      "imageAlt": "AI-created conceptual illustration for EV choice experiment; not research evidence",
+      "accent": "#365c80",
+      "lead": "A choice experiment with young consumers in Hanoi and Ho Chi Minh City examined how range, charging, network size and body design affect EV preferences.",
+      "facts": [
+        [
+          "Sample",
+          "212 consumers"
+        ],
+        [
+          "Design",
+          "Comparing car choices"
+        ],
+        [
+          "Analysis",
+          "Two buyer groups"
+        ]
+      ],
+      "question": "What matters when choosing an electric car?",
+      "study": "Participants repeatedly chose between cars with different prices and features, revealing their priorities and differences in preferences.",
+      "findingTitle": "Driving range ranked highest",
+      "finding": "Top estimated preference in both buyer groups.",
+      "use": "Choose which features to emphasize for each buyer group. The results do not predict sales at a given price.",
+      "limit": "People chose hypothetical cars. The amounts are model estimates, not money spent on actual purchases.",
+      "visual": {
+        "type": "comparison",
+        "title": "Compare the two groups",
+        "caption": "Marginal willingness to pay, VND million per attribute change. Reported model estimates.",
+        "labels": [
+          "Range +100 km",
+          "Charging time −15 min",
+          "Network +50,000 stations",
+          "Streamlined body"
+        ],
+        "unit": "m VND",
+        "max": 200,
+        "states": [
+          {
+            "label": "Utility-focused · 65%",
+            "values": [
+              133.9,
+              96.0,
+              43.7,
+              43.3
+            ],
+            "note": "The larger group places most of its estimated value on driving range."
+          },
+          {
+            "label": "Design-sensitive · 35%",
+            "values": [
+              180.0,
+              105.3,
+              60.5,
+              67.9
+            ],
+            "note": "Estimates are higher in this group, but the design interval still includes zero."
+          }
+        ]
+      },
+      "notes": [
+        [
+          "Sample and model",
+          "212 validated young consumers in Hanoi and Ho Chi Minh City. Reported two-class split: 65% / 35%; model log-likelihood: −1523.26."
+        ],
+        [
+          "Uncertainty",
+          "Utility-focused 95% intervals: range 65.3–202.5; charging −6.7–198.7; network −26.4–113.8; body −21.8–108.4. Design-sensitive intervals: range 100.2–259.8; charging 19.4–191.2; network 21.8–99.2; body −24.8–160.7. Units match the figure."
+        ],
+        [
+          "Status",
+          "CIEMB manuscript/conference context. The current materials do not establish an external publication record or measured commercial outcomes."
+        ]
+      ],
+      "sources": [
+        [
+          "Transport policy study",
+          "research-motorbike-ban.html"
+        ]
+      ],
+      "useTitle": "What a car team could learn"
+    },
+    {
+      "id": "virtual-influencers",
+      "file": "research-virtual-influencers.html",
+      "title": "Virtual influencers and purchase intention",
+      "topic": "Consumer research · Generation Z",
+      "status": "Published chapter · Springer",
+      "image": "assets/research-reader-first/virtual-influencers-v1.webp",
+      "imageAlt": "AI-created conceptual illustration for Virtual influencers and purchase intention; not research evidence",
+      "accent": "#795e76",
+      "lead": "A survey experiment tested whether the message or the virtual creator's appeal affected purchase intention among Vietnamese Generation Z consumers.",
+      "facts": [
+        [
+          "Participants",
+          "244 valid responses"
+        ],
+        [
+          "Design",
+          "Four versions of a post"
+        ],
+        [
+          "Published",
+          "18 June 2025"
+        ]
+      ],
+      "question": "Is it the message or the creator?",
+      "study": "Participants saw one of four simulated Instagram posts, varying message strength and creator appeal, then reported their willingness to buy.",
+      "findingTitle": "Audience acceptance shaped intent",
+      "finding": "Human endorser preference linked to lower purchase intent.",
+      "use": "Check audience acceptance before choosing a virtual creator; an appealing appearance may not be enough.",
+      "limit": "The study measured what people said they might buy after seeing a simulated post. It did not measure purchases or sales.",
+      "visual": {
+        "type": "stimuli",
+        "title": "The four experimental conditions",
+        "caption": "Argument quality and peripheral appeal were varied separately. Select a condition to view its stimulus.",
+        "items": [
+          {
+            "label": "Strong argument · high appeal",
+            "image": "../assets/optimized/external/vi-sim-high-high-optimized.webp",
+            "note": "Both the product argument and peripheral creator cues were strengthened."
+          },
+          {
+            "label": "Weak argument · high appeal",
+            "image": "../assets/optimized/external/vi-sim-low-high-optimized.webp",
+            "note": "Peripheral creator cues were strengthened while the product argument was weaker."
+          },
+          {
+            "label": "Strong argument · low appeal",
+            "image": "../assets/optimized/external/vi-sim-high-low-optimized.webp",
+            "note": "The product argument was strengthened while peripheral creator cues were weaker."
+          },
+          {
+            "label": "Weak argument · low appeal",
+            "image": "../assets/optimized/external/vi-sim-low-low-optimized.webp",
+            "note": "Both dimensions were presented at their lower experimental levels."
+          }
+        ]
+      },
+      "notes": [
+        [
+          "Framework",
+          "Elaboration likelihood model: argument quality represents the central route; social attractiveness, physical attractiveness and attitude similarity represent peripheral cues."
+        ],
+        [
+          "Speciesism",
+          "The study uses speciesism to examine stronger preferences for human over non-human endorsers. It is a moderator, not an additional experimental condition."
+        ],
+        [
+          "Publication",
+          "Exploring the Effect of Social Media Content of Virtual Influencers on Generation Z’s Purchase Intention: An Elaboration Likelihood Model Approach. Springer Proceedings in Business and Economics, pages 143–157. DOI 10.1007/978-981-96-4116-1_9."
+        ]
+      ],
+      "sources": [
+        [
+          "Springer publication record",
+          "https://doi.org/10.1007/978-981-96-4116-1_9"
+        ],
+        [
+          "Conference certificate (PDF)",
+          "assets/research-files/Virtual-Influencer.pdf"
+        ]
+      ],
+      "useTitle": "What a brand could learn"
+    },
+    {
+      "id": "nutrition-diet",
+      "file": "research-nutrition.html",
+      "title": "Student diet quality",
+      "topic": "Student nutrition · Vietnam",
+      "status": "FCBEM 2025 proceedings-linked paper",
+      "image": "assets/optimized/research-nutrition-hero-1440.webp",
+      "imageAlt": "Illustration of a university student and a balanced meal",
+      "accent": "#6b7650",
+      "lead": "A survey of 280 university students examined nutrition knowledge, physical activity and the foods eaten on the previous day.",
+      "facts": [
+        [
+          "Sample",
+          "280 students"
+        ],
+        [
+          "Measures",
+          "Food knowledge, activity + diet"
+        ],
+        [
+          "Design",
+          "One-time survey"
+        ]
+      ],
+      "question": "Does knowing about food go with eating well?",
+      "study": "Compared students’ nutrition knowledge, activity and previous-day food intake, accounting for age and sex.",
+      "findingTitle": "Calorie knowledge lagged",
+      "finding": "Dietary guidance scored higher.",
+      "use": "Use the knowledge gaps to choose nutrition-education topics. Study the activity–diet relationship further.",
+      "limit": "This was a survey at one point in time. It cannot show that a class or an activity programme caused healthier eating.",
+      "visual": {
+        "type": "comparison",
+        "title": "Knowledge and dietary patterns",
+        "caption": "Values reproduced from the paper. Dietary averages use different maximum scores and should not be read as percentages.",
+        "states": [
+          {
+            "label": "Knowledge",
+            "labels": [
+              "Basic dietary principles",
+              "Nutrient contents",
+              "Calories"
+            ],
+            "values": [
+              85.5,
+              69.7,
+              46.1
+            ],
+            "unit": "% correct",
+            "max": 100,
+            "note": "Correct answers by knowledge domain, Table 2."
+          },
+          {
+            "label": "Dietary pattern",
+            "labels": [
+              "Food diversity",
+              "Protective food groups",
+              "Foods to limit"
+            ],
+            "values": [
+              6.1,
+              3.9,
+              6.1
+            ],
+            "unit": "mean score",
+            "max": 12,
+            "note": "Reported means: diversity 6.1/10, protective groups 3.9/9 and foods to limit 6.1/12."
+          }
+        ]
+      },
+      "notes": [
+        [
+          "Instruments",
+          "Adapted CoNKS: 20 items. IPAQ-SF: activity in MET-minutes per week. DQQ: 29 food groups with food-diversity and Global Dietary Recommendations scores."
+        ],
+        [
+          "Regression",
+          "The reported model explains 53.8% of the variance in the diet-quality score (R² = 0.538). Physical activity, age and nutrition knowledge have positive adjusted associations; sex is not significant."
+        ],
+        [
+          "Source",
+          "Values were checked against the hosted FCBEM paper, including Tables 2 and 3. The results describe this student sample rather than all Vietnamese students."
+        ]
+      ],
+      "sources": [
+        [
+          "Paper PDF",
+          "assets/research-files/FCBEM-029-Nutrition.pdf"
+        ],
+        [
+          "FCBEM 2025 record",
+          "https://science.fpt.edu.vn/FCBEM25/tour"
+        ]
+      ],
+      "useTitle": "What a university could learn"
+    },
+    {
+      "id": "motorbike-phaseout",
+      "file": "research-motorbike-ban.html",
+      "title": "Motorbike phase-out policy",
+      "topic": "Transport policy · Hanoi",
+      "status": "CIEMB 2025 manuscript",
+      "image": "assets/optimized/external/wikimedia/hanoi-metro-train-vanh-dai-3-1024.webp",
+      "imageAlt": "Hanoi metro train as an alternative to motorcycle travel",
+      "accent": "#47716d",
+      "lead": "A policy choice study examined how Hanoi residents valued travel restrictions, public transport improvements and support for changing vehicles.",
+      "facts": [
+        [
+          "Sample",
+          "320 respondents"
+        ],
+        [
+          "Method",
+          "Comparing policy packages"
+        ],
+        [
+          "Context",
+          "Hanoi transport transition"
+        ]
+      ],
+      "question": "What would make a transport change easier to accept?",
+      "study": "Hanoi respondents chose between packages combining travel restrictions, public transport and financial support.",
+      "findingTitle": "Restrictions rated lower",
+      "finding": "Public transport and financial support rated higher.",
+      "use": "Discuss restrictions and support together. Survey preferences do not guarantee the same behavior in practice.",
+      "limit": "The study does not predict traffic, compliance or the effects of a particular law. Suggested policy sequencing is an interpretation of the findings.",
+      "visual": {
+        "type": "comparison",
+        "title": "Monthly willingness to pay",
+        "caption": "Selected values from the reported manuscript tables. A negative value indicates compensation needed; a positive value indicates support for the attribute.",
+        "states": [
+          {
+            "label": "Restrictions",
+            "labels": [
+              "Restrict all fossil-fuel vehicles",
+              "Restrict fossil-fuel motorcycles"
+            ],
+            "values": [
+              -135220,
+              -68450
+            ],
+            "unit": "VND / month",
+            "max": 190000,
+            "note": "Reported restrictions carry negative values in the choice model."
+          },
+          {
+            "label": "Support measures",
+            "labels": [
+              "Electric-motorcycle grant",
+              "Public transport +30%",
+              "Fares −50%",
+              "Reinvestment + citizen oversight"
+            ],
+            "values": [
+              188120,
+              84150,
+              76920,
+              102550
+            ],
+            "unit": "VND / month",
+            "max": 190000,
+            "note": "Reported support values are positive. They are model estimates, not policy budgets."
+          }
+        ]
+      },
+      "notes": [
+        [
+          "Model",
+          "The project materials report n = 320, ρ² = 0.28 and an alternative-specific constant of +1.621. The figure uses values from manuscript Tables 4 and 5."
+        ],
+        [
+          "Interpretation",
+          "Greater dependence on motorcycles changes how restrictions are valued. Income, environmental concern and trust also appear in the reported interaction analysis."
+        ],
+        [
+          "Status",
+          "CIEMB manuscript/conference context. Existing portfolio figures report the model values; no external publication record is established here."
+        ]
+      ],
+      "sources": [
+        [
+          "Reported WTP figure",
+          "assets/viz-motorbike-wtp-heterogeneity-enhanced.svg"
+        ],
+        [
+          "EV choice study",
+          "research-ev.html"
+        ]
+      ],
+      "useTitle": "What policy teams could learn"
+    },
+    {
+      "id": "hotel-prca",
+      "file": "research-hotel-prca.html",
+      "title": "Hotel service priorities",
+      "topic": "Hospitality · Vietnam",
+      "status": "Review analysis project",
+      "image": "assets/optimized/hotel_resort_background-1024.webp",
+      "imageAlt": "Illustration of a hotel resort and guest facilities",
+      "accent": "#6d7560",
+      "lead": "An analysis of hotel reviews examined whether poor service and good service had equal effects on review scores.",
+      "facts": [
+        [
+          "Data",
+          "97,014 reviews"
+        ],
+        [
+          "Period",
+          "Jan 2023–Jan 2025"
+        ],
+        [
+          "Analysis",
+          "Comparing praise and complaints"
+        ]
+      ],
+      "question": "Which service problems matter most in reviews?",
+      "study": "Compared how praise and complaints about eight hotel-service topics related to review scores.",
+      "findingTitle": "Cleanliness and staff praise",
+      "finding": "Linked to the largest score decreases and increases.",
+      "use": "Distinguish service failures to prevent from improvements that may help a hotel stand out.",
+      "limit": "The results link review language with review scores. They do not show how much revenue a service investment would generate.",
+      "visual": {
+        "type": "comparison",
+        "title": "Penalty and reward by attribute",
+        "caption": "Reported regression coefficients. Compare the downside of negative sentiment with the upside of positive sentiment.",
+        "labels": [
+          "Cleanliness",
+          "WiFi",
+          "Staff service",
+          "Room quality",
+          "Value",
+          "Location",
+          "Facilities",
+          "Food"
+        ],
+        "unit": "coefficient",
+        "max": 1.5,
+        "states": [
+          {
+            "label": "Penalty",
+            "values": [
+              -1.5,
+              -0.656,
+              -0.965,
+              -0.967,
+              -0.382,
+              -0.341,
+              -0.115,
+              -0.158
+            ],
+            "note": "Cleanliness has the largest negative coefficient."
+          },
+          {
+            "label": "Reward",
+            "values": [
+              0.145,
+              -0.052,
+              0.68,
+              0.222,
+              0.09,
+              0.034,
+              0.41,
+              0.525
+            ],
+            "note": "Staff service has the largest positive reward coefficient; the WiFi estimate remains negative."
+          }
+        ]
+      },
+      "notes": [
+        [
+          "Dataset",
+          "The project materials report 97,014 Booking.com reviews from approximately 1,000 Vietnamese properties, collected for Jan 2023–Jan 2025."
+        ],
+        [
+          "Model",
+          "OLS with HC1 robust standard errors; R² = 0.220. Mean review score: 8.83/10. Eight service attributes were classified."
+        ],
+        [
+          "Classification",
+          "Basic: cleanliness and WiFi. Performance: staff, room quality, value and location. Excitement: facilities and food."
+        ]
+      ],
+      "sources": [
+        [
+          "Coefficient figure",
+          "assets/viz-prca-mirrored-effects.svg"
+        ],
+        [
+          "Guest segmentation study",
+          "research-hotel.html"
+        ]
+      ],
+      "useTitle": "What a hotel team could learn"
+    },
+    {
+      "id": "hotel-value-framework",
+      "file": "research-hotel-value.html",
+      "title": "Hotel customer value",
+      "topic": "Hospitality · Interpretation framework",
+      "status": "Companion to the segmentation study",
+      "image": "assets/optimized/hvf-breakfast-table-1440.webp",
+      "imageAlt": "Illustration of a hotel breakfast and service experience",
+      "accent": "#957044",
+      "lead": "This framework translates themes in guest reviews into service priorities that hotel teams can discuss and test.",
+      "facts": [
+        [
+          "Context",
+          "Da Nang hospitality"
+        ],
+        [
+          "Purpose",
+          "Discuss guest needs"
+        ],
+        [
+          "Type",
+          "Framework to test"
+        ]
+      ],
+      "question": "How can guest feedback guide a service idea?",
+      "study": "Connects review themes with service ideas to discuss and test. It does not identify new customer groups.",
+      "findingTitle": "Three service concepts",
+      "finding": "Comfort · local experience · reliability.",
+      "use": "Discuss which guest needs a service addresses, then check the assumptions through interviews or a new study.",
+      "limit": "These profiles and service ideas are conceptual. Measured group sizes belong to the separate customer-segmentation study.",
+      "visual": {
+        "type": "profiles",
+        "title": "Compare guest priorities",
+        "caption": "Conceptual profiles for interpreting review themes. No market shares or measured effects are assigned.",
+        "items": [
+          {
+            "label": "Relaxed comfort",
+            "image": "assets/optimized/hvf-segment-relaxed-comfort-1024.webp",
+            "title": "Rest and comfort",
+            "note": "Room comfort, calm ambience and attentive service are the main priorities in this profile."
+          },
+          {
+            "label": "Local experience",
+            "image": "assets/optimized/hvf-segment-local-experience-1024.webp",
+            "title": "Food and discovery",
+            "note": "Local food, recommendations and access to nearby experiences shape the service discussion."
+          },
+          {
+            "label": "Reliable stay",
+            "image": "assets/optimized/hvf-segment-reliability-1024.webp",
+            "title": "Predictable service",
+            "note": "Convenient access, responsive staff and consistent room quality guide the discussion."
+          }
+        ]
+      },
+      "notes": [
+        [
+          "Relationship to the study",
+          "This is an interpretation layer for the Da Nang segmentation work. It does not introduce an independent dataset."
+        ],
+        [
+          "Value dimensions",
+          "Comfort, service care, local food, location ease, ambience and overall value provide the framework vocabulary."
+        ],
+        [
+          "Evidence",
+          "The profiles summarize proposed service priorities. The framework does not establish numerical importance weights."
+        ]
+      ],
+      "sources": [
+        [
+          "Segmentation methods and results",
+          "research-hotel.html"
+        ]
+      ],
+      "useTitle": "How a hotel could use the examples"
+    },
+    {
+      "id": "influencer-strategy",
+      "file": "research-leveraging-influencer.html",
+      "title": "Influencer engagement and retention",
+      "topic": "Consumer behavior · Vietnam",
+      "status": "Survey research project",
+      "image": "assets/optimized/research-influencer-retention-hero-1440.webp",
+      "imageAlt": "Illustration of creator content and audience interaction",
+      "accent": "#6a5879",
+      "lead": "A survey of active UGC-platform users examined how content experience, expectation alignment and brand equity relate to engagement and retention.",
+      "facts": [
+        [
+          "Sample",
+          "565 users"
+        ],
+        [
+          "Survey checks",
+          "200 users + 365 users"
+        ],
+        [
+          "Method",
+          "Testing linked survey responses"
+        ]
+      ],
+      "question": "What might make an audience come back?",
+      "study": "Checked survey measures, then examined links between content experience, expectations, brand perceptions, engagement and retention.",
+      "findingTitle": "Engagement linked the model",
+      "finding": "55% engagement · 70% retention variation explained.",
+      "use": "Check whether content meets expectations, fits the brand and gives people a reason to interact.",
+      "limit": "A one-time survey cannot prove that a campaign change makes people return. The available materials do not include all model coefficients.",
+      "visual": {
+        "type": "pathway",
+        "title": "The reported model structure",
+        "caption": "Select an input to follow its path through engagement. The diagram shows relationships, not measured conversion uplift.",
+        "items": [
+          {
+            "label": "Content experience",
+            "note": "Informational and narrative quality of creator content enters the model through engagement."
+          },
+          {
+            "label": "Expectation alignment",
+            "note": "The match between creator claims and the delivered experience enters the model through engagement."
+          },
+          {
+            "label": "Brand equity",
+            "note": "Creator credibility and brand associations enter the model through engagement."
+          }
+        ],
+        "middle": "Engagement",
+        "end": "Retention",
+        "middleMetric": "R² 55%",
+        "endMetric": "R² 70%"
+      },
+      "notes": [
+        [
+          "Sample",
+          "565 active UGC users in Vietnam. Exploratory factor analysis used 200 respondents; CFA and SEM used 365. Exact collection dates are not available in the current source set."
+        ],
+        [
+          "Constructs",
+          "CX: content experience. CEX: expectation alignment. BE: brand equity transfer. CE: consumer engagement. CR: customer retention."
+        ],
+        [
+          "Source boundary",
+          "The source contains archived manuscript screenshots and reported model structure. External creator examples were explanatory cases, not survey observations, and are omitted from this concise page."
+        ]
+      ],
+      "sources": [
+        [
+          "Reported model figure",
+          "assets/viz-influencer-four-e-reported-enhanced.svg"
+        ]
+      ],
+      "useTitle": "What a campaign team could learn"
+    },
+    {
+      "id": "buffet-nudging",
+      "file": "research-buffet.html",
+      "title": "Buffet menu choices",
+      "topic": "Consumer choice · Vietnam",
+      "status": "Two experimental studies",
+      "image": "assets/buffet-case-cover.webp",
+      "imageAlt": "Hotpot buffet meal used to illustrate the study context",
+      "accent": "#996447",
+      "lead": "Two studies tested how the order of menu information affected intended calorie intake, perceived value and the choice of a higher-priced buffet tier.",
+      "facts": [
+        [
+          "Study 1",
+          "257 respondents"
+        ],
+        [
+          "Study 2",
+          "147 respondents"
+        ],
+        [
+          "Design",
+          "Menu-order experiment"
+        ]
+      ],
+      "question": "Does menu order change what people choose?",
+      "study": "Changed the order of food options or price tiers, then compared planned intake and higher-priced choices.",
+      "findingTitle": "Healthier menu first",
+      "finding": "Premium-tier choice fell from 52.4% to 23.8%.",
+      "use": "Test menu order while tracking both food choices and premium-tier demand; the two goals may conflict.",
+      "limit": "These were stated choices and planned intake. The studies did not measure food eaten or waste in an operating restaurant.",
+      "visual": {
+        "type": "comparison",
+        "title": "Compare the menu conditions",
+        "caption": "Reported mean intended calorie intake. These are intentions measured in the study, not observed food consumption.",
+        "labels": [
+          "Study 1",
+          "Study 2"
+        ],
+        "unit": "kcal",
+        "max": 1800,
+        "states": [
+          {
+            "label": "Unhealthy options first",
+            "values": [
+              1573,
+              1668
+            ],
+            "note": "Reported means in the comparison condition."
+          },
+          {
+            "label": "Healthier options first",
+            "values": [
+              1427,
+              1445
+            ],
+            "note": "Intended intake is lower by 146 kcal in Study 1 and 223 kcal in Study 2."
+          }
+        ]
+      },
+      "notes": [
+        [
+          "Study design",
+          "Study 1: buffet/hotpot choice experiment, n = 257. Study 2: price-tier choice experiment, n = 147. The source describes a 2 × 3 between-subjects design and ordinal logistic analysis."
+        ],
+        [
+          "Tier choice",
+          "Higher-tier odds ratio: 0.52, meaning 48% lower odds, not a 48-point decrease in probability. Premium choice share changes from 52.4% to 23.8%."
+        ],
+        [
+          "Mediation",
+          "Reported indirect effect through perceived value: −0.339, 95% CI [−0.56, −0.15]. This helps interpret the commercial trade-off in the experimental conditions."
+        ]
+      ],
+      "sources": [
+        [
+          "Example menu stimulus",
+          "assets/menu-giao-hy/buffet-sim-main-menu.webp"
+        ]
+      ],
+      "useTitle": "What a restaurant could test"
+    },
+    {
+      "id": "psych-ownership",
+      "file": "research-psych-ownership.html",
+      "title": "Psychological ownership at university",
+      "topic": "Organizational research · Vietnam",
+      "status": "Research framework",
+      "image": "assets/optimized/research-psych-ownership-hero-1440.webp",
+      "imageAlt": "Illustration of a university setting and shared work",
+      "accent": "#4d6972",
+      "lead": "This framework examines how a sense that work is mine or ours may relate to commitment and cooperation in universities.",
+      "facts": [
+        [
+          "Focus",
+          "Personal + shared ownership"
+        ],
+        [
+          "Context",
+          "Vietnamese universities"
+        ],
+        [
+          "Type",
+          "Framework to test"
+        ]
+      ],
+      "question": "Does feeling ownership change how people work together?",
+      "study": "Separates personal ownership from shared responsibility to frame questions about commitment and cooperation.",
+      "findingTitle": "Personal or shared ownership",
+      "finding": "Proposed links to commitment and cooperation.",
+      "use": "Plan interviews or a survey about decision-making, meaningful work and shared goals.",
+      "limit": "This is a research framework. The materials do not provide a university sample or measured effects.",
+      "visual": {
+        "type": "pathway",
+        "title": "Explore the proposed relationships",
+        "caption": "Conceptual diagram. Select a perspective to see the relationship it proposes.",
+        "items": [
+          {
+            "label": "Individual ownership",
+            "note": "A personal sense of connection, influence and identification with work may relate to commitment."
+          },
+          {
+            "label": "Collective ownership",
+            "note": "A shared sense of responsibility may relate to commitment and cooperation."
+          }
+        ],
+        "middle": "Commitment",
+        "end": "Cooperation",
+        "middleMetric": "Proposed relationship",
+        "endMetric": "For further study"
+      },
+      "notes": [
+        [
+          "Definition",
+          "Psychological ownership refers to a felt connection with a target such as work or an organization. It is distinct from legal ownership."
+        ],
+        [
+          "Evidence gap",
+          "The current portfolio sources do not include a sample, university-specific coefficients or confirmed SEM results."
+        ],
+        [
+          "Practical reading",
+          "Use the framework to define research questions. Outcomes such as improved teaching or employee retention require separate evidence."
+        ]
+      ],
+      "sources": [
+        [
+          "Original framework diagram",
+          "assets/psych-ownership-framework.svg"
+        ]
+      ],
+      "useTitle": "How a university could use the framework"
+    },
+    {
+      "id": "arts-workshop",
+      "file": "research-arts-workshop.html",
+      "title": "Arts workshop participation",
+      "topic": "Service experience · Melbourne",
+      "status": "Survey research project",
+      "image": "assets/optimized/arts-workshop-1280.webp",
+      "imageAlt": "Research team in the arts workshop setting",
+      "accent": "#886952",
+      "lead": "A survey at Ladder Art Space examined how learning, social and enjoyment values related to attitudes toward a workshop and intentions to participate.",
+      "facts": [
+        [
+          "Sample",
+          "216 valid responses"
+        ],
+        [
+          "Context",
+          "Ladder Art Space, Melbourne"
+        ],
+        [
+          "Analysis",
+          "Learning, attitude + intention"
+        ]
+      ],
+      "question": "What makes someone want to join a workshop?",
+      "study": "Examined how learning, social experience and enjoyment at Ladder Art Space related to attitudes and participation intention.",
+      "findingTitle": "Learning value led",
+      "finding": "Strongest reported link to positive workshop attitudes.",
+      "use": "Test clearer learning goals, beginner guidance and feedback. The survey has not established an increase in bookings.",
+      "limit": "The survey measured intention at one point in time. It did not establish an increase in bookings or repeat attendance.",
+      "visual": {
+        "type": "pathway",
+        "title": "From experience to participation intention",
+        "caption": "Reported pathway and service-design interpretation. Select an experience value to follow its role.",
+        "items": [
+          {
+            "label": "Learning value",
+            "note": "Reported learning-value → attitude path: 0.35. Participants valued what they could learn to make."
+          },
+          {
+            "label": "Social value",
+            "note": "The model examines social value alongside the other experience dimensions. A separate numeric path is not assigned here."
+          },
+          {
+            "label": "Enjoyment",
+            "note": "The model examines enjoyment alongside learning and social value. A separate numeric path is not assigned here."
+          }
+        ],
+        "middle": "Workshop attitude",
+        "end": "Participation intention",
+        "middleMetric": "Learning path: 0.35",
+        "endMetric": "Attitude path: 0.59",
+        "inputMetrics": [
+          "Learning path: 0.35",
+          "Path included in the model",
+          "Path included in the model"
+        ]
+      },
+      "notes": [
+        [
+          "Sample and setting",
+          "216 valid responses after screening; Ladder Art Space, Melbourne. Figures are reported in the project page."
+        ],
+        [
+          "Analysis",
+          "Measurement checks, structural paths and PROCESS Model 4. The current source set does not provide enough detail to label the displayed coefficients as standardized or causal."
+        ],
+        [
+          "Evidence",
+          "The sample and paths are reported in the project materials. A publication record and independent data verification are not provided."
+        ]
+      ],
+      "sources": [],
+      "useTitle": "What a workshop team could test"
+    }
+  ]
+}

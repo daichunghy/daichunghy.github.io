@@ -1,0 +1,8 @@
+node_modules/
+.deploy/
+.audit/
+dist/
+venv/
+*.report.html
+output/
+tmp/

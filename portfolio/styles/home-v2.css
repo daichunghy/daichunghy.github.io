@@ -1,0 +1,225 @@
+:root {
+  --paper:#faf9f6;
+  --ink:#24272c;
+  --muted:#60646b;
+  --red:#bc3e32;
+  --sand:#ede9e2;
+  --font:Calibri,"Segoe UI",Arial,sans-serif;
+  --width:1240px;
+}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth;scroll-padding-top:90px}
+body {margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--font)}
+figure,h1,h2,h3,p {margin:0}
+button {font:inherit;cursor:pointer;border:0}
+a {color:inherit;text-decoration:none}
+canvas,img {display:block;max-width:100%}
+[hidden] {display:none!important}
+:focus-visible {outline:3px solid var(--red);outline-offset:7px}
+h1,h2,h3 {line-height:1.1;letter-spacing:-.035em}
+h1 {font-size:clamp(46px,4.5vw,66px)}
+h2 {font-size:clamp(34px,3.1vw,44px)}
+h3 {font-size:26px}
+p+p {margin-top:15px}
+.page-width {width:min(calc(100% - 104px),var(--width));margin-inline:auto}
+.accent {color:var(--red)}
+.text-link {font-size:15px;font-weight:700;display:inline-block;margin-top:20px;transition:color .2s}
+.text-link:hover,.desktop-nav a:hover,.social-links a:hover {color:var(--red)}
+
+/* The portrait is the main visual; navigation stays quiet. */
+.site-header {height:86px;display:flex;align-items:center;justify-content:flex-end;gap:25px;padding:0 52px;position:absolute;top:0;left:0;width:100%;z-index:20}
+.desktop-nav {display:flex;gap:26px;font-size:15px}
+.desktop-nav a,.social-links a {transition:color .2s}
+.icon-button {background:var(--sand);color:var(--ink);width:36px;height:36px;border-radius:50%;font-size:13px}
+.motion-control {visibility:hidden}
+.motion-ready .motion-control {visibility:visible}
+.menu-toggle {display:none;background:var(--ink);color:#fff;padding:9px 17px;border-radius:24px;font-size:13px}
+.mobile-nav {position:fixed;top:74px;left:20px;right:20px;z-index:30;background:var(--paper);padding:24px;box-shadow:0 20px 60px #20242722;border-radius:16px}
+.mobile-nav a {display:block;padding:12px 0;font-size:24px}
+
+.portrait-story {display:grid;grid-template-columns:45% 55%;position:relative;align-items:start}
+.portrait-stage {height:min(100svh,900px);position:sticky;top:0;isolation:isolate}
+.portrait-canvas,.portrait-fallback {position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.portrait-fallback {object-position:center}
+.portrait-stage.is-animated .portrait-fallback {opacity:0}
+.portrait-floor {position:absolute;width:60%;height:20px;left:20%;bottom:6%;background:#28272d18;border-radius:50%;filter:blur(13px);z-index:-1}
+.story-copy {padding-left:50px;min-width:0}
+.story-panel {min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:115px 0 80px}
+.name-line {display:block;font-size:14px;line-height:1.55;letter-spacing:.06em;margin-bottom:25px;font-weight:700;color:var(--ink)}
+.intro-lede {color:var(--muted);font-size:19px;line-height:1.55;max-width:500px;margin-top:28px}
+.education-line {font-size:15px;color:var(--muted);margin-top:22px;line-height:1.5}
+.intro-actions {display:flex;align-items:center;gap:30px;margin-top:28px}
+.intro-actions .text-link {margin:0}
+.intro-actions .text-link:first-child {color:var(--red)}
+.work-section {min-height:100svh;padding:70px 0 100px}
+.work-section>h2 {margin-bottom:38px}
+.work-entry+.work-entry {margin-top:45px}
+.work-heading {display:flex;justify-content:space-between;align-items:baseline;gap:20px}
+.work-heading h3 {font-size:28px;letter-spacing:-.025em}
+.work-heading time,.entry-date {color:var(--muted);font-size:14px;white-space:nowrap}
+.entry-role {font-size:17px;font-weight:700;line-height:1.4;margin-top:9px}
+.work-summary {font-size:17px;line-height:1.55;color:var(--muted);max-width:540px;margin-top:17px}
+.work-company-context {font-size:14px;line-height:1.5;color:var(--muted);margin-top:12px}
+.work-contributions {margin:22px 0 0;padding-left:19px;display:grid;gap:18px;color:var(--muted);font-size:17px;line-height:1.6;max-width:580px}
+.work-contributions li {padding-left:5px}
+.work-contributions li::marker {color:var(--ink);font-size:.75em}
+.work-entry .text-link {margin-top:15px}
+
+/* A study is a direct link with one image and one description. */
+.research-section {display:grid;grid-template-columns:25% minmax(0,1fr);gap:55px;padding:85px 0 80px}
+.section-intro .text-link {margin-top:20px}
+.study-list {display:grid;gap:32px}
+.study-row {display:grid;grid-template-columns:160px minmax(0,1fr) 24px;gap:26px;align-items:center}
+.study-row img {width:160px;height:112px;object-fit:cover;border-radius:3px}
+.study-copy h3 {font-size:26px;line-height:1.2;letter-spacing:-.025em;transition:color .2s}
+.study-copy p {font-size:16px;line-height:1.5;color:var(--muted);margin-top:9px;max-width:420px}
+.study-arrow {font-size:24px;transition:transform .2s;color:var(--muted)}
+.study-row:hover h3,.study-row:focus-visible h3 {color:var(--red)}
+.study-row:hover .study-arrow,.study-row:focus-visible .study-arrow {transform:translate(3px,-3px);color:var(--red)}
+
+.background-section {position:relative;padding:100px 0 75px;display:grid;grid-template-columns:minmax(0,.45fr) minmax(0,.55fr);gap:80px;align-items:center}
+.education-visual {overflow:hidden;border-radius:3px}
+.education-visual img {width:100%;aspect-ratio:1.22;object-fit:cover;object-position:left center}
+.education-copy h2 {margin:15px 0 23px}
+.education-copy>.entry-role {margin-top:0}
+.education-copy>p:not(.entry-role):not(.entry-date) {color:var(--muted);font-size:16px;max-width:530px}
+.leadership-summary {margin-top:30px;max-width:510px}
+.leadership-summary h3 {font-size:24px;margin-bottom:12px}
+.leadership-summary p {color:var(--muted);font-size:16px}
+.leadership-summary .text-link {margin-top:13px}
+.contact-section {position:relative;display:grid;grid-template-columns:45% 55%;align-items:center;min-height:500px;padding:30px 0 55px}
+.closing-portrait {height:440px;position:relative}
+.closing-portrait canvas,.closing-fallback {width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
+.closing-portrait.is-animated .closing-fallback {opacity:0}
+.contact-copy {padding-left:50px;min-width:0}
+.contact-copy h2 {margin-bottom:24px}
+.contact-email {font-size:clamp(22px,2.5vw,34px);letter-spacing:-.025em;overflow-wrap:anywhere;line-height:1.3}
+.contact-email span {color:var(--red)}
+.social-links {display:flex;gap:26px;flex-wrap:wrap;margin-top:24px;font-size:15px}
+
+.opening-screen {position:fixed;inset:0;background:#171719;z-index:100}
+.opening-screen:focus {outline:0}
+.opening-stage {width:100%;height:100%}
+.intro-gate-pending {overflow:hidden}
+
+/* Shared styles for the full profile and study archive. */
+.resume-entry-header {display:flex;justify-content:space-between;align-items:baseline;gap:25px}
+.resume-entry-header time {color:var(--muted);white-space:nowrap;font-size:14px}
+.entry-company {color:var(--muted);font-size:.8em}
+.resume-bullets {margin:0;padding:0 0 0 20px;display:grid;gap:14px;color:var(--muted)}
+.degree-title {font-size:18px;line-height:1.4}
+.contact-strip {padding:35px 0;display:flex;justify-content:space-between;align-items:center;gap:25px}
+.contact-strip .social-links {margin-top:0}
+.eyebrow {font-size:13px;letter-spacing:.05em;color:var(--muted);margin-bottom:13px}
+.record-link {display:inline-block;color:var(--muted);font-size:13px;margin:12px 20px 0 0;overflow-wrap:anywhere}
+.scope-label {font-size:14px;color:var(--muted)}
+
+@media(max-width:1100px) {
+  .page-width {width:calc(100% - 64px)}
+  .site-header {padding:0 32px}
+  .story-copy,.contact-copy {padding-left:30px}
+  h1 {font-size:clamp(43px,4.5vw,58px)}
+  .intro-lede {font-size:18px}
+  .research-section {grid-template-columns:22% minmax(0,1fr);gap:35px}
+  .study-row {grid-template-columns:130px minmax(0,1fr) 20px;gap:22px}
+  .study-row img {width:130px;height:105px}
+  .study-copy h3 {font-size:24px}
+  .background-section {gap:50px}
+  .work-heading {display:block}
+  .work-heading time {display:block;margin-top:8px}
+}
+@media(max-width:760px) {
+  html {scroll-padding-top:35px}
+  .page-width {width:calc(100% - 40px)}
+  .site-header {height:75px;padding:0 20px;gap:15px}
+  .desktop-nav {display:none}
+  .menu-toggle {display:block}
+  .portrait-story {display:block}
+  .portrait-stage {height:330px;position:relative;max-width:410px;margin:60px auto 10px}
+  .portrait-floor {bottom:7%}
+  .story-copy {padding-left:0}
+  .story-panel {min-height:0;padding:60px 0}
+  .intro-section {padding:12px 0 65px}
+  .name-line {font-size:13px;margin-bottom:18px}
+  h1 {font-size:clamp(38px,9.8vw,62px);letter-spacing:-.035em}
+  h2 {font-size:36px}
+  .intro-lede {font-size:17px;margin-top:23px}
+  .education-line {font-size:14px;margin-top:19px}
+  .intro-actions {margin-top:23px}
+  .work-section {padding:40px 0 65px}
+  .work-section>h2 {margin-bottom:30px}
+  .work-heading {display:flex;flex-wrap:wrap;gap:8px 15px}
+  .work-heading h3 {font-size:27px}
+  .work-heading time {margin:0;font-size:13px}
+  .entry-role {font-size:17px}
+  .work-summary {font-size:16px}
+  .work-contributions {font-size:16px;line-height:1.6;gap:17px;padding-left:17px;margin-top:20px}
+  .work-entry+.work-entry {margin-top:35px}
+  .research-section {display:block;padding:40px 0 65px}
+  .section-intro {display:flex;align-items:baseline;justify-content:space-between;gap:15px;margin-bottom:28px}
+  .section-intro .text-link {margin:0;font-size:13px}
+  .study-list {gap:25px}
+  .study-row {grid-template-columns:88px minmax(0,1fr);gap:17px;align-items:start}
+  .study-row img {width:88px;height:88px}
+  .study-copy h3 {font-size:22px;line-height:1.2}
+  .study-copy p {font-size:15px;line-height:1.45;margin-top:7px}
+  .study-arrow {display:none}
+  .background-section {display:block;padding:40px 0 35px}
+  .education-visual {margin-bottom:30px}
+  .education-visual img {aspect-ratio:1.3}
+  .education-copy h2 {margin:14px 0 23px}
+  .education-copy>p:not(.entry-role):not(.entry-date) {font-size:16px}
+  .leadership-summary {margin-top:30px}
+  .contact-section {display:flex;flex-direction:column;align-items:stretch;min-height:0;padding:0 0 65px}
+  .closing-portrait {height:300px;max-width:350px;width:100%;margin-inline:auto}
+  .contact-copy {padding:0}
+  .contact-email {font-size:clamp(20px,5.5vw,28px)}
+  .social-links {font-size:14px;gap:24px}
+  .resume-entry-header {display:block}
+  .resume-entry-header time {display:block;margin-top:10px}
+  .contact-strip {display:block}
+  .contact-strip .social-links {margin-top:25px}
+  .motion-control {width:32px;height:32px}
+}
+@media(max-width:370px) {
+  .portrait-stage {height:280px}
+  .study-row {grid-template-columns:72px minmax(0,1fr);gap:14px}
+  .study-row img {width:72px;height:78px}
+  .study-copy h3 {font-size:20px}
+  .study-copy p {font-size:14px}
+}
+@media(prefers-reduced-motion:reduce) {
+  html {scroll-behavior:auto}
+  *,*::before,*::after {animation:none!important;transition:none!important}
+  .motion-control {display:none}
+  .portrait-stage .portrait-fallback,.closing-portrait .closing-fallback {opacity:1!important}
+  .portrait-canvas,.closing-portrait canvas {display:none}
+}
+.motion-paused *, .motion-paused *::before, .motion-paused *::after {animation-play-state:paused!important;transition:none!important}
+.company-context {font-size:14px;color:var(--muted);margin-top:10px}
+
+.legacy-anchor {position:absolute;top:0;width:0;height:0;pointer-events:none}
+.study-row img[src*="virtual-influencer-hero"] {object-position:70% center}
+.study-row img[src*="research-nutrition-hero"] {object-position:75% center}
+/* Same-origin study navigation connects the selected image with the case cover. */
+@view-transition {navigation:auto}
+::view-transition-group(study-image) {animation-duration:.55s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+::view-transition-old(root),::view-transition-new(root) {animation-duration:.3s}
+.study-row img {transition:filter .25s,transform .35s;transform-origin:center}
+.study-row:hover img,.study-row:focus-visible img {transform:translateY(-3px);filter:saturate(1.12)}
+@media(prefers-reduced-motion:reduce) {
+ @view-transition {navigation:none}
+ .study-row:hover img,.study-row:focus-visible img {transform:none;filter:none}
+}
+
+/* Shared identity: a quiet, borderless mark with a 44px touch target. */
+.hy-brand {display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;height:44px;margin-right:auto;border-radius:14px}
+.hy-brand img {width:40px;height:40px;transition:opacity .2s}
+.hy-brand:hover img {opacity:.85}
+@media (max-width:380px) {.site-header:has(.hy-brand) {gap:10px}}
+
+/* A warm highlight keeps selected text legible in both languages. */
+::selection {background:#f1c8ba;color:#24272c}
+.interaction-pulse {position:fixed;z-index:999;left:0;top:0;width:34px;height:34px;border-radius:50%;background:rgba(188,62,50,.19);pointer-events:none;transform:translate(-50%,-50%) scale(.2);animation:interaction-pulse .5s ease-out forwards}
+@keyframes interaction-pulse {to {transform:translate(-50%,-50%) scale(1.65);opacity:0}}
+@media (prefers-reduced-motion:reduce) {.interaction-pulse {display:none}}

@@ -1,0 +1,37 @@
+.profile-detail .site-header{position:relative;justify-content:flex-start;height:85px}
+.detail-main{max-width:1040px;padding:30px 0 40px}
+.detail-intro{padding-bottom:45px}
+.detail-intro h1{font-size:clamp(44px,5vw,68px);letter-spacing:-.035em}
+.detail-intro>.eyebrow{font-size:12px;line-height:1.6;max-width:570px}
+.detail-lede{font-size:19px;color:var(--muted);line-height:1.55;margin-top:22px;max-width:850px}
+.career-direction{color:var(--muted);font-size:15px;margin-top:18px;max-width:850px}
+.profile-contact-line{display:flex;flex-wrap:wrap;gap:12px 25px;font-size:14px;color:var(--muted);margin-top:22px}
+.profile-contact-line a:hover,.detail-nav a:hover{color:var(--red)}
+.detail-nav{display:flex;gap:25px;flex-wrap:wrap;margin-top:30px;font-size:14px;font-weight:700}
+.detail-section{padding:34px 0 40px}
+.detail-heading{margin-bottom:25px}
+.detail-heading h2,.detail-entry-header h2{font-size:29px;line-height:1.25;letter-spacing:-.02em}
+.detail-entry-header+.company-context{margin:10px 0 24px}
+.detail-body{color:var(--muted);font-size:16px;line-height:1.65;max-width:100%}
+.detail-body>p{margin-top:15px}
+.detail-body h3{font-size:21px;line-height:1.35;color:var(--ink);margin:25px 0 13px;letter-spacing:-.015em}
+.assignment{margin-bottom:30px}
+.assignment h3{margin-top:0}
+.scope-label{font-size:14px;background:var(--sand);padding:14px 18px;margin-top:20px;max-width:850px}
+.detail-study{padding-bottom:20px}
+.detail-study h3{margin-top:22px}
+.detail-study .text-link{margin-top:15px}
+.companion-link{margin-left:25px}
+.activity-record{margin-bottom:35px}
+.activity-record .resume-entry-header{margin-bottom:15px}
+.activity-record .resume-entry-header h3{margin:0;font-size:21px}
+.education-header{margin-bottom:25px}
+.education-header h3{margin:0 0 6px}
+.detail-assignments{display:grid;gap:22px;margin:0}
+.detail-assignments>div{display:grid;grid-template-columns:150px 1fr;gap:25px}
+.detail-assignments dt{font-weight:700;color:var(--ink);font-size:15px}
+.detail-assignments dd{margin:0}
+.profile-detail .site-header>.text-link{margin:0}
+.profile-detail .contact-strip{margin-top:30px}
+.profile-detail .contact-email{font-size:25px}
+@media(max-width:760px){.detail-main{padding-top:20px}.detail-intro{padding-bottom:22px}.detail-intro h1{font-size:42px}.detail-lede{font-size:18px}.profile-contact-line{font-size:13px;gap:10px 20px}.detail-nav{gap:15px;font-size:13px}.detail-section{padding:28px 0}.detail-heading h2,.detail-entry-header h2{font-size:26px}.detail-body{font-size:16px}.detail-body h3{font-size:20px}.detail-assignments>div{grid-template-columns:1fr;gap:6px}.activity-record .resume-entry-header h3{font-size:21px}.profile-detail .entry-company{display:block;font-size:18px;margin-top:8px}.companion-link{margin-left:0;display:block}.profile-detail .contact-email{font-size:22px}}
