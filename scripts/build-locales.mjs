@@ -5,7 +5,8 @@ import {fileURLToPath} from 'node:url';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const base='https://daichunghy.github.io/portfolio/';
 const names=['index','about','projects','case-ai-sales-agent','case-workflow-automation','research-hotel','research-ev','research-virtual-influencers','research-nutrition','research-motorbike-ban','research-hotel-prca','research-hotel-value','research-leveraging-influencer','research-buffet','research-psych-ownership','research-arts-workshop'];
-const files=new Set(names.map(n=>n+'.html'));
+// Investment cases are generated in both languages by build-deal-cases.mjs; listed here so links localise.
+const files=new Set([...names,'case-pnj','case-kiotviet'].map(n=>n+'.html'));
 const norm=s=>s.replace(/\s+/g,' ').trim();
 const decode=s=>s.replace(/&#x([0-9a-f]+);/gi,(_,n)=>String.fromCodePoint(parseInt(n,16))).replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(Number(n))).replace(/&nbsp;/g,' ').replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');

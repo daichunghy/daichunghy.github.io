@@ -99,7 +99,7 @@ test('staged SEO & AI Agent Index artifacts are complete and valid', async () =>
   for (const rel of ['ai-index.json', 'portfolio/ai-index.json', '.well-known/ai-index.json']) {
     const parsed = JSON.parse(await fs.readFile(path.join(root, rel), 'utf8'));
     assert.equal(parsed.schema_version, '1.0');
-    assert.equal(parsed.documents.length, 32);
+    assert.equal(parsed.documents.length, 36);
     assert.equal(parsed.entity?.['@type'], 'Person');
   }
 
