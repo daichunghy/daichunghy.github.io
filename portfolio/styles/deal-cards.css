@@ -1,23 +1,21 @@
-/* Entry cards for the two visual investment cases (home and projects pages). */
+/* Entry tiles for the two visual investment cases (home and projects pages). */
+@font-face{font-family:Archivo;font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(../assets/fonts/archivo-vietnamese-wdth-normal.woff2) format('woff2');unicode-range:U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+308-309,U+323,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:Archivo;font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(../assets/fonts/archivo-latin-wdth-normal.woff2) format('woff2');unicode-range:U+0-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+2000-206F,U+2122,U+2190-2199,U+2212}
 .deal-section{padding:20px 0 45px;scroll-margin-block-start:24px}
 .deal-section>h2{margin-bottom:26px;font-size:34px}
 .deal-home{padding:85px 0 10px}
-.deal-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.deal-card{display:flex;flex-direction:column;border-radius:18px;padding:28px;color:#fff;background:#0f2744;transition:transform .2s,box-shadow .2s}
-.deal-card.kv{background:#08352a}
-.deal-card:hover{transform:translateY(-4px);box-shadow:0 18px 44px #14222e33}
-.deal-card-kicker{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#b9c8d6}
-.deal-card>strong{display:block;font-size:30px;line-height:1.15;letter-spacing:-.03em;margin-top:10px}
-.deal-card-chart{display:block;background:#fff;color:#14222e;border-radius:12px;padding:18px;margin-top:22px}
-.deal-card-title{display:block;font-size:14px;font-weight:700;margin-bottom:12px}
-.deal-bar{display:grid;grid-template-columns:82px minmax(0,1fr) 108px;gap:10px;align-items:center;margin-top:9px;font-size:13px}
-.deal-bar i{position:relative;display:block;height:18px}
-.deal-bar b{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:#2a66b0}
-.deal-bar b.over{background:#c4861a}
-.kv .deal-bar b{background:#0a7a5c}.kv .deal-bar b.over{background:#d0611b}.kv .deal-bar b.soft{background:#a9b4b1}
-.deal-bar u{position:absolute;top:-5px;bottom:-5px;border-left:2px dashed #b23a2e}
-.deal-bar em{font-style:normal;font-weight:700;text-align:right;white-space:nowrap}
-.deal-card-call{display:block;margin-top:auto;padding-top:22px;font-weight:700;font-size:18px}
-.deal-card-call span{color:#ffdc45}
-@media(max-width:880px){.deal-cards{grid-template-columns:1fr}.deal-home{padding-top:55px}}
-@media(max-width:480px){.deal-card{padding:20px}.deal-card>strong{font-size:26px}.deal-card-chart{padding:14px}.deal-bar{grid-template-columns:70px minmax(0,1fr) 92px;gap:8px;font-size:12px}}
+.deal-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;font-family:Archivo,"Segoe UI",Arial,sans-serif}
+.deal-card{display:flex;flex-direction:column;justify-content:space-between;gap:56px;min-height:360px;border-radius:6px;padding:36px;color:#fff;background:#1f3fb5}
+.deal-card.kv{background:#006b4b}
+.deal-card>strong{display:block;font-size:clamp(30px,3.4vw,46px);font-weight:750;font-stretch:112%;line-height:1.04;letter-spacing:-.028em;text-wrap:balance}
+.deal-bars{display:block}
+.deal-bar{display:grid;grid-template-columns:88px minmax(0,1fr) 112px;gap:12px;align-items:center;margin-top:10px;font-size:13px}
+.deal-bar i{position:relative;display:block;height:22px}
+.deal-bar b{position:absolute;left:0;top:0;bottom:0;background:#ffffff80;transform-origin:left;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.deal-bar b.over,.deal-bar b.mine{background:#fff}
+.kv .deal-bar b.over{background:#ffc53d}
+.deal-bar u{position:absolute;top:-5px;bottom:-5px;border-left:2px dashed #ffc53d}
+.deal-bar em{font-style:normal;font-weight:750;text-align:right;white-space:nowrap}
+@media(prefers-reduced-motion:no-preference){.deal-card:hover b,.deal-card:focus-visible b{transform:scaleX(1.06)}}
+@media(max-width:880px){.deal-cards{grid-template-columns:1fr}.deal-home{padding-top:55px}.deal-card{min-height:0;gap:36px}}
+@media(max-width:480px){.deal-card{padding:22px}.deal-bar{grid-template-columns:74px minmax(0,1fr) 94px;gap:8px;font-size:12px}}

@@ -15,17 +15,19 @@ const tip = (text) => `data-tip="${text.replaceAll('"', '&quot;')}" tabindex="0"
 const bn = (v) => T(`VND ${n(v)}bn`, `${n(v)} tỷ đồng`);
 const usd = (v) => T(`US$${n(v)}m`, `${n(v)} triệu USD`);
 
-/* ---------- shared layout ---------- */
-function page({file, theme, title, description, pdf, hero, path: steps, sections, sources, next}) {
+/* ---------- shared layout: one screen, one idea ---------- */
+function page({file, theme, title, description, pdf, screens, assumptions, sources, next}) {
   const viName = file.replace('.html', '.vi.html');
   const url = BASE + (lang === 'vi' ? viName : file);
   const projects = T('projects.html', 'projects.vi.html');
+  const other = (name) => T(`${name}.html`, `${name}.vi.html`);
+  const cases = [['case-pnj', 'PNJ'], ['case-kiotviet', 'KiotViet']].map(([name, label]) => `<a href="${other(name)}"${file === `${name}.html` ? ' aria-current="page"' : ''}>${label}</a>`).join('');
   return `<!DOCTYPE html>
-<html lang="${lang}">
+<html lang="${lang}" class="deal-root">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<meta name="theme-color" content="${theme === 'pnj' ? '#0f2744' : '#08352a'}"/>
+<meta name="theme-color" content="${theme === 'pnj' ? '#1f3fb5' : '#006b4b'}"/>
 <title>${title} | ${T('Dai Chung Hy', 'Đái Chung Hy')}</title>
 <meta name="description" content="${description}"/>
 <meta property="og:type" content="article"/>
@@ -41,41 +43,34 @@ function page({file, theme, title, description, pdf, hero, path: steps, sections
 <link rel="alternate" hreflang="vi" href="${BASE + viName}"/>
 <link rel="alternate" hreflang="x-default" href="${BASE + file}"/>
 <link rel="icon" href="assets/favicon.svg"/>
-<link rel="stylesheet" href="styles/home-v2.css?v=cases8"/>
-<link rel="stylesheet" href="styles/deal-case.css?v=deal1"/>
-<link rel="stylesheet" href="styles/bilingual.css?v=bilingual1"/>
-<script type="module" src="js/language-switch.js?v=bilingual1"></script>
-<script type="module" src="js/deal-case.js?v=deal1"></script>
+<link rel="stylesheet" href="styles/deal-case.css?v=deal2"/>
+<script type="module" src="js/deal-case.js?v=deal2"></script>
 </head>
 <body class="deal deal-${theme}">
-<header class="deal-top">
-<a class="deal-back" href="${projects}#investment-theses">← ${T('Investment cases', 'Hồ sơ đầu tư')}</a>
-<a class="deal-pdf" href="assets/theses/${pdf}">${T('Full memo (PDF)', 'Bản đầy đủ (PDF)')} ↗</a>
+<header class="top">
+<a class="back" href="${projects}#investment-theses" aria-label="${T('Back to portfolio', 'Về portfolio')}">← <span>Portfolio</span></a>
+<nav class="cases" aria-label="${T('Investment cases', 'Hồ sơ đầu tư')}">${cases}</nav>
+<a class="pdf" href="assets/theses/${pdf}">PDF ↗</a>
 <nav class="locale-switcher" data-locale-switcher aria-label="${T('Language', 'Ngôn ngữ')}"><a data-locale-link href="${viName}" lang="vi" hreflang="vi" aria-label="VI — Tiếng Việt"${lang === 'vi' ? ' aria-current="page"' : ''}>VI</a><a data-locale-link href="${file}" lang="en" hreflang="en" aria-label="EN — English"${lang === 'en' ? ' aria-current="page"' : ''}>EN</a></nav>
 </header>
 <main>
-<section class="deal-hero"><div class="deal-wrap">${hero}</div></section>
-<nav class="deal-path deal-wrap" aria-label="${T('Line of reasoning', 'Mạch lập luận')}"><ol>
-${steps.map(([id, q, a], i) => `<li><a href="#${id}"><b>${i + 1}</b><span>${q}</span><strong>${a}</strong></a></li>`).join('\n')}
-</ol></nav>
-${sections.map((s, i) => `<section class="deal-step deal-wrap" id="${s.id}" aria-labelledby="${s.id}-h">
-<div class="deal-head"><p class="deal-num">${s.num ?? i + 1}</p><h2 id="${s.id}-h">${s.title}</h2><p class="deal-so">${s.so}</p></div>
-${s.body}
+${screens.map((s, i) => `<section class="screen${s.field ? ' field' : ''}" id="${s.id}" aria-labelledby="${s.id}-h">
+<div class="screen-head">${i === 0 ? `<h1 id="${s.id}-h">${s.title}</h1>` : `<h2 id="${s.id}-h">${s.title}</h2>`}${s.unit ? `<p>${s.unit}</p>` : ''}</div>
+<div class="stage">${s.body}</div>
+${i === screens.length - 1 ? `<footer class="end">
+<p class="end-links"><a class="solid" href="assets/theses/${pdf}">${T('Read the full memo', 'Đọc bản đầy đủ')}</a><a href="${next[0]}">${next[1]}</a></p>
+<details><summary>${T('Assumptions and sources', 'Giả định và nguồn')}</summary><ul>${assumptions.map((t) => `<li>${t}</li>`).join('')}</ul><p>${sources}</p><p>${T('Public information only, to 24 December 2026, without access to management. Estimates are mine. Not investment advice.', 'Chỉ dùng thông tin công khai đến 24/12/2026, không tiếp cận ban lãnh đạo. Ước tính là của tác giả. Không phải khuyến nghị đầu tư.')}</p></details>
+</footer>` : ''}
 </section>`).join('\n')}
-<footer class="deal-foot deal-wrap">
-<p>${T('Public information only, to 24 December 2026, without access to management. Estimates are the author’s. Not investment advice.', 'Chỉ dùng thông tin công khai đến 24/12/2026, không có tiếp cận ban lãnh đạo. Các ước tính là của tác giả. Không phải khuyến nghị đầu tư.')}</p>
-<p>${T('Sources', 'Nguồn')}: ${sources}</p>
-<p class="deal-next"><a href="assets/theses/${pdf}">${T('Read the two-page memo', 'Đọc bản ghi nhớ hai trang (tiếng Anh)')} ↗</a><a href="${next[0]}">${next[1]} →</a></p>
-</footer>
 </main>
+<nav class="steps" aria-label="${T('Sections', 'Các phần')}">${screens.map((s, i) => `<a href="#${s.id}"${i === 0 ? ' aria-current="true"' : ''}><span>${s.step}</span></a>`).join('')}</nav>
 </body>
 </html>
 `;
 }
 
-const card = (title, body, note = '') => `<figure class="chart-card"><figcaption>${title}</figcaption>${body}${note ? `<p class="chart-note">${note}</p>` : ''}</figure>`;
-
-const stats = (items) => `<dl class="deal-stats">${items.map(([v, l]) => `<div><dt>${l}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
+/* A segmented switch between two views of the same question. */
+const views = (id, options) => `<div class="views"><div class="switch" role="group">${options.map(([label], i) => `<button type="button" data-view="${id}-${i}" aria-pressed="${i === 0}">${label}</button>`).join('')}</div>${options.map(([, body], i) => `<div class="view" data-panel="${id}-${i}"${i ? ' hidden' : ''}>${body}</div>`).join('')}</div>`;
 
 /* Waterfall: vertical columns on wide screens, horizontal rows on phones. */
 function waterfall(items, {min, max, ref} = {}) {
@@ -109,31 +104,22 @@ function priceChart() {
 <div class="yaxis">${[90, 60, 30, 0].map((v) => `<span style="top:${y(v)}%">${v}</span>`).join('')}</div>
 <div class="plot">${[90, 60, 30, 0].map((v) => `<i class="grid" style="top:${y(v)}%"></i>`).join('')}
 <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path class="area" d="${d}L${W} 100L0 100Z"/><path class="line" d="${d}"/></svg>
-${flag(30, T('Jul 2026 · lab director prosecuted', 'T7/2026 · khởi tố giám đốc phòng giám định'), 'a')}
-${flag(33, T('Oct · VND 8,000bn placement approved', 'T10 · duyệt phát hành 8.000 tỷ'), 'b')}
+${flag(30, T('Jul 2026: lab director prosecuted', 'T7/2026: khởi tố giám đốc phòng giám định'), 'a')}
+${flag(33, T('Oct: VND 8,000bn placement approved', 'T10: duyệt phát hành 8.000 tỷ'), 'b')}
 <span class="end" style="top:${y(12.75)}%">${n(12.75, 2)}</span>
 ${hits}</div>
 <div class="xaxis"><span>2024</span><span>2025</span><span>2026</span></div>
 </div>`;
 }
 
-const SCENARIOS = () => [
-  {key: 'down', name: T('Downside', 'Xấu'), p: 30, need: 14700, rows: [30000, '10%', '90%', '50%', 13050, 2300]},
-  {key: 'base', name: T('Base', 'Cơ sở'), p: 50, need: 9550, rows: [26000, '30%', '80%', '42%', 8050, 1700]},
-  {key: 'up', name: T('Upside', 'Tốt'), p: 20, need: 3300, rows: [21058, '50%', '60%', '38%', 4500, 0]}
-];
-
-function scenarioBlock() {
+function scenarioBars() {
   const max = 16000;
-  const labels = [T('Buy-back commitments, VND bn', 'Cam kết mua lại, tỷ đồng'), T('Take goods instead of cash', 'Khách chọn đổi hàng'), T('Others who redeem', 'Khách còn lại đòi tiền'), T('Loss on goods bought back', 'Lỗ trên hàng mua lại'), T('Provision needed, VND bn', 'Dự phòng cần lập, tỷ đồng'), T('Inventory not recovered, VND bn', 'Tồn kho không thu hồi, tỷ đồng')];
-  const sc = SCENARIOS();
-  const bars = sc.map((s) => `<button type="button" class="sc-row${s.key === 'base' ? ' on' : ''}" data-scenario="${s.key}" aria-pressed="${s.key === 'base'}">
-<span class="sc-name">${s.name}<small>${s.p}%</small></span><span class="sc-track"><i class="${s.need > 8000 ? 'over' : 'under'}" style="width:${pct(s.need / max * 100)}%"></i><u style="left:50%"></u></span><strong>${n(s.need)}</strong></button>`).join('');
-  const tables = sc.map((s) => `<dl class="sc-drivers" data-drivers="${s.key}"${s.key === 'base' ? '' : ' hidden'}>${s.rows.map((v, i) => `<div><dt>${labels[i]}</dt><dd>${typeof v === 'number' ? n(v) : v}</dd></div>`).join('')}</dl>`).join('');
-  return `<div class="split">
-${card(T('Cash needed to end-2027, VND bn', 'Tiền cần đến cuối 2027, tỷ đồng'), `<div class="sc">${bars}<p class="sc-key"><u></u>${T('Placement: 8,000', 'Đợt phát hành: 8.000')}</p></div>`, T('Pick a scenario to see its assumptions.', 'Chọn một kịch bản để xem giả định.'))}
-${card(T('What drives it', 'Yếu tố quyết định'), tables)}
-</div>`;
+  const items = [
+    [T('Downside', 'Xấu'), 14700, T('90% ask for cash', '90% đòi tiền mặt')],
+    [T('Base', 'Cơ sở'), 9550, T('80% ask for cash', '80% đòi tiền mặt')],
+    [T('Upside', 'Tốt'), 3300, T('60% ask for cash', '60% đòi tiền mặt')]
+  ];
+  return `<div class="big-cols"><i class="raise" style="--at:${pct(8000 / max * 100)}"><em>${T('Raising 8,000', 'Huy động 8.000')}</em></i>${items.map(([name, need, why]) => `<div class="big-col"><span class="big-plot"><i class="${need > 8000 ? 'over' : ''}" style="height:${pct(need / max * 100)}%" ${tip(`${name}: ${bn(need)}`)}></i><em style="bottom:${pct(need / max * 100)}%">${n(need)}</em></span><strong>${name}</strong><small>${why}</small></div>`).join('')}</div>`;
 }
 
 function coverChart() {
@@ -141,7 +127,7 @@ function coverChart() {
   const w = (v) => pct(v / max * 100);
   const banks = T('Banks', 'Ngân hàng'), pay = T('Other secured', 'Nợ bảo đảm khác'), bond = T('New bond', 'Trái phiếu mới');
   const rows = [
-    [T('Today, Oct 2026', 'Hiện tại, T10/2026'), 4800, [['bank', banks, 3700], ['pay', pay, 2000], ['bond', bond, 2500]], T('Bond: nothing left', 'Trái phiếu: không còn gì'), 'bad'],
+    [T('Today', 'Hiện nay'), 4800, [['bank', banks, 3700], ['pay', pay, 2000], ['bond', bond, 2500]], T('Bond: nothing left', 'Trái phiếu: không còn gì'), 'bad'],
     [T('Base case, 2028', 'Cơ sở, 2028'), 4950, [['bank', banks, 4200], ['bond', bond, 2500]], T('Bond recovers 96%', 'Trái phiếu thu hồi 96%'), 'ok'],
     [T('Downside, 2027', 'Kịch bản xấu, 2027'), 4450, [['bank', banks, 4450], ['bond', bond, 2500]], T('Bond recovers 32%', 'Trái phiếu thu hồi 32%'), 'bad']
   ];
@@ -155,10 +141,10 @@ function coverChart() {
 function irrChart() {
   const at = (v) => pct((v + 100) / 150 * 100);
   const rows = [
-    [T('Share placement at VND 14,545', 'Mua cổ phiếu riêng lẻ giá 14.545'), [-100, 15, 30], 11, 25, T('Decline', 'Từ chối'), 'bad', 'navy'],
-    [T('Convertible bond, second claim on gold', 'Trái phiếu chuyển đổi, bảo đảm hạng hai'), [-68, 25, 41], 20, 20, T('Do not offer', 'Không chào'), 'bad', 'gold'],
-    [T('First claim on gold, raise 8,000', 'Bảo đảm hạng nhất, huy động 8.000'), [-2, -1, 41], 17, 20, T('Do not offer', 'Không chào'), 'bad', 'gold'],
-    [T('First claim on gold, raise 10,500', 'Bảo đảm hạng nhất, huy động 10.500'), [-2, 23, 37], 24, 20, T('Reassess', 'Xem xét lại'), 'ok', 'gold']
+    [T('Buy shares', 'Mua cổ phiếu'), [-100, 15, 30], 11, 25, T('Decline', 'Từ chối'), 'bad', 'navy'],
+    [T('Bond, second in line', 'Trái phiếu hạng hai'), [-68, 25, 41], 20, 20, T('Do not offer', 'Không chào'), 'bad', 'gold'],
+    [T('Bond, first in line, raise 8,000', 'Hạng nhất, huy động 8.000'), [-2, -1, 41], 17, 20, T('Do not offer', 'Không chào'), 'bad', 'gold'],
+    [T('Bond, first in line, raise 10,500', 'Hạng nhất, huy động 10.500'), [-2, 23, 37], 24, 20, T('Reassess', 'Xem xét lại'), 'ok', 'gold']
   ];
   const sc = [T('Downside', 'Xấu'), T('Base', 'Cơ sở'), T('Upside', 'Tốt')];
   const minus = (v) => (v < 0 ? '−' : '') + n(Math.abs(v));
@@ -172,53 +158,38 @@ ${pts.map((v, i) => `<i class="irr-dot" style="left:${at(v)}%" ${tip(`${sc[i]}: 
 <p class="legend"><span><i class="dot-main"></i>${T('Probability-weighted', 'Bình quân theo xác suất')}</span><span><i class="dot-open"></i>${T('Downside, base, upside', 'Xấu, cơ sở, tốt')}</span><span><i class="tick"></i>${T('Required return', 'Lợi suất yêu cầu')}</span></p></div>`;
 }
 
-function columns(title, values, years, {neg = false} = {}) {
-  const hi = Math.max(...values, 0), lo = Math.min(...values, 0), span = hi - lo;
-  const zero = pct(-lo / span * 100);
-  return `<div class="mini"><h3>${title}</h3><div class="mini-cols">${values.map((v, i) => {
-    const h = pct(Math.abs(v) / span * 100);
-    const text = (v < 0 ? '−' : '') + n(Math.abs(v) / 1000, 1);
-    return `<div class="mini-col${v < 0 ? ' neg' : ''}${i === 0 ? ' actual' : ''}" ${tip(`${years[i]}: ${v < 0 ? '−' : ''}${n(Math.abs(v))} ${T('VND bn', 'tỷ đồng')}`)}><span class="mini-plot"><i style="bottom:${v < 0 ? pct(zero - h) : zero}%;height:${h}%"></i><em style="bottom:${v < 0 ? zero : pct(zero + h)}%">${text}</em></span><small>${years[i].slice(2)}</small></div>`;
-  }).join('')}</div></div>`;
-}
-
 function pnj() {
-  const years = ['2025A', '2026E', '2027E', '2028E', '2029E', '2030E', '2031E'];
-  const vnd = T('VND trillion', 'nghìn tỷ đồng');
-  const timeline = [
-    [T('8 Feb 2027', '8/2/2027'), T('At least 30% take goods, not cash', 'Ít nhất 30% khách chọn đổi hàng')],
-    [T('By 29 Mar 2027', 'Trước 29/3/2027'), T('Banks extend to 2029 and release gold', 'Ngân hàng gia hạn đến 2029, giải chấp vàng')],
-    [T('Mar 2027', 'T3/2027'), T('Clean FY2026 audit', 'Kiểm toán 2026 chấp nhận toàn phần')],
-    [T('To Apr 2027', 'Đến T4/2027'), T('Sales near VND 1,400bn a month', 'Doanh thu khoảng 1.400 tỷ/tháng')],
-    [T('Apr 2027', 'T4/2027'), T('VND 8,000bn equity committed', 'Cam kết đủ 8.000 tỷ vốn cổ phần')]
+  const tests = [
+    [T('Feb 2027', 'T2/2027'), T('30% take goods instead of cash', '30% khách chịu đổi hàng')],
+    [T('Mar 2027', 'T3/2027'), T('Banks extend the loans', 'Ngân hàng gia hạn nợ')],
+    [T('Mar 2027', 'T3/2027'), T('Clean audit', 'Kiểm toán sạch')],
+    [T('Apr 2027', 'T4/2027'), T('Sales hold up', 'Doanh thu giữ được')],
+    [T('Apr 2027', 'T4/2027'), T('8,000 in equity committed', 'Đủ 8.000 tỷ vốn cam kết')]
   ];
   return page({
     file: 'case-pnj.html', theme: 'pnj', pdf: 'PNJ_Credit_Note.pdf',
     title: T('PNJ: is VND 8,000bn enough?', 'PNJ: 8.000 tỷ đồng có đủ?'),
     description: T('Credit case on PNJ’s VND 8,000bn recapitalisation, told in charts: cash flow, scenarios, collateral and returns.', 'Phân tích tín dụng đợt tái cấp vốn 8.000 tỷ đồng của PNJ bằng biểu đồ: dòng tiền, kịch bản, tài sản bảo đảm và lợi suất.'),
-    hero: `<p class="deal-kicker">${T('Credit and special situations · Vietnam jewellery retail', 'Tín dụng và tình huống đặc biệt · Bán lẻ trang sức Việt Nam')}</p>
-<h1>${T('PNJ wants VND 8,000bn.<br>Is it enough?', 'PNJ cần 8.000 tỷ đồng.<br>Liệu có đủ?')}</h1>
-<p class="deal-verdict"><span>${T('My call', 'Kết luận')}</span>${T('No commitment until the FY2026 audit', 'Chưa cam kết vốn trước kiểm toán 2026')}</p>
-${stats([[n(9550), T('VND bn needed, base case', 'tỷ đồng cần, kịch bản cơ sở')], ['11%', T('expected return vs 25% required', 'lợi suất kỳ vọng, yêu cầu 25%')], ['−' + n(2170), T('VND bn funding gap before the crisis, FY2021–25', 'tỷ đồng thiếu hụt trước khủng hoảng, 2021–25')]])}`,
-    path: [
-      ['shock', T('What broke?', 'Chuyện gì xảy ra?'), T('A run on buy-back promises', 'Khách ồ ạt đòi mua lại')],
-      ['cash', T('Healthy before?', 'Trước đó có khỏe?'), T('No, cash was weak', 'Không, dòng tiền yếu')],
-      ['need', T('Is 8,000 enough?', '8.000 có đủ?'), T('Not in the base case', 'Kịch bản cơ sở: không')],
-      ['cover', T('Is a lender covered?', 'Chủ nợ có được bảo đảm?'), T('Gold is already pledged', 'Vàng đã thế chấp')],
-      ['return', T('Does it pay?', 'Lợi suất đủ không?'), T('11% against 25%', '11% so với 25%')]
+    screens: [
+      {id: 'question', step: T('Question', 'Câu hỏi'), field: true, title: T('PNJ needs VND&nbsp;8,000bn.<br>Is that enough?', 'PNJ cần 8.000&nbsp;tỷ&nbsp;đồng.<br>Liệu có đủ?'), unit: T('Share price, VND thousand', 'Giá cổ phiếu, nghìn đồng'), body: priceChart()},
+      {id: 'cash', step: T('Cash', 'Dòng tiền'), title: T('Profit never became cash', 'Lãi không biến thành tiền'), unit: T('2021 to 2025, VND bn', '2021 đến 2025, tỷ đồng'), body: waterfall([[T('Net profit', 'Lợi nhuận'), 9752, 'total'], [T('Inventory', 'Tồn kho'), -9335], [T('Other', 'Khác'), 571], [T('Operating cash', 'Tiền kinh doanh'), 988, 'total'], [T('Capex', 'Đầu tư'), -403], [T('Dividends', 'Cổ tức'), -2755], [T('Funding gap', 'Thiếu hụt'), -2170, 'total']], {min: -2600, max: 10400})},
+      {id: 'gap', step: T('Gap', 'Thiếu vốn'), title: T('The base case needs 9,550', 'Kịch bản cơ sở cần 9.550'), unit: T('Cash needed by 2027, VND bn', 'Tiền cần đến 2027, tỷ đồng'), body: views('gap', [
+        [T('Three scenarios', 'Ba kịch bản'), scenarioBars()],
+        [T('What is inside 9,550', '9.550 gồm những gì'), waterfall([[T('Customers', 'Trả khách'), 6500], [T('Banks', 'Trả ngân hàng'), 4300], [T('Capex, buffer', 'Đầu tư, dự trữ'), 1150], [T('Lost stock', 'Mất tồn kho'), 1700], [T('Trading cash', 'Tiền kinh doanh'), -2550], [T('Cash in hand', 'Tiền sẵn có'), -1550], [T('Needed', 'Cần'), 9550, 'total']], {min: 0, max: 15000, ref: 8000})]
+      ])},
+      {id: 'gold', step: T('Collateral', 'Tài sản'), title: T('The gold is already pledged', 'Vàng đã đem thế chấp'), unit: T('Gold stock against debts secured on it, VND bn', 'Vàng tồn kho so với nợ được bảo đảm bằng vàng, tỷ đồng'), body: coverChart()},
+      {id: 'return', step: T('Return', 'Lợi suất'), title: T('Only one structure is worth a look', 'Chỉ một cấu trúc đáng xem xét'), unit: T('Annual return to 2031', 'Lợi suất mỗi năm đến 2031'), body: irrChart()},
+      {id: 'call', step: T('Call', 'Kết luận'), field: true, title: T('Wait for the audit. Do not commit yet.', 'Chờ kiểm toán. Chưa xuống tiền.'), unit: T('What has to be true first', 'Điều kiện phải đạt trước'), body: `<ol class="timeline">${tests.map(([d, t]) => `<li><time>${d}</time><p>${t}</p></li>`).join('')}</ol>`}
     ],
-    sections: [
-      {id: 'shock', title: T('A promise became a liability', 'Lời hứa mua lại thành gánh nợ'), so: T('Police later confirmed the imports were lawful. The buy-back promises remain.', 'Sau đó công an xác nhận hàng nhập khẩu hợp pháp. Cam kết mua lại vẫn còn.'), body: card(T('PNJ share price, VND thousand', 'Giá cổ phiếu PNJ, nghìn đồng'), priceChart(), T('Adjusted month-end close. CafeF data.', 'Giá đóng cửa điều chỉnh cuối tháng. Dữ liệu CafeF.'))},
-      {id: 'cash', title: T('Profit never became cash', 'Lãi không thành tiền'), so: T('Inventory absorbed 96% of five years of profit. Dividends ran on borrowing and new shares.', 'Tồn kho hút 96% lợi nhuận 5 năm. Cổ tức trả bằng vay nợ và phát hành thêm.'), body: card(T('From net profit to funding gap, FY2021–25, VND bn', 'Từ lợi nhuận ròng đến thiếu hụt vốn, 2021–25, tỷ đồng'), waterfall([[T('Net profit', 'Lợi nhuận ròng'), 9752, 'total'], [T('Inventory build-up', 'Tăng tồn kho'), -9335], [T('Depreciation, other', 'Khấu hao, khác'), 571], [T('Operating cash flow', 'Dòng tiền kinh doanh'), 988, 'total'], [T('Capital spending', 'Đầu tư tài sản'), -403], [T('Dividends', 'Cổ tức'), -2755], [T('Funding gap', 'Thiếu hụt vốn'), -2170, 'total']], {min: -2600, max: 10400}), T('Audited accounts.', 'Báo cáo tài chính đã kiểm toán.'))},
-      {id: 'need', title: T('The base case needs more than 8,000', 'Kịch bản cơ sở cần hơn 8.000'), so: T('Outcome depends on how many customers ask for cash.', 'Kết quả phụ thuộc vào số khách đòi tiền mặt.'), body: scenarioBlock() + card(T('Where the base-case 9,550 comes from, VND bn', 'Con số 9.550 của kịch bản cơ sở gồm gì, tỷ đồng'), waterfall([[T('Customer claims', 'Trả khách hàng'), 6500], [T('Repay borrowings', 'Trả nợ vay'), 4300], [T('Capex and minimum cash', 'Đầu tư, tiền tối thiểu'), 1150], [T('Lost inventory', 'Tồn kho mất'), 1700], [T('Operating cash', 'Tiền từ kinh doanh'), -2550], [T('Cash in hand', 'Tiền sẵn có'), -1550], [T('Required', 'Cần huy động'), 9550, 'total']], {min: 0, max: 15000, ref: 8000}), T('Dashed line: the 8,000 placement. My estimates.', 'Đường nét đứt: đợt phát hành 8.000. Ước tính của tác giả.'))},
-      {id: 'cover', title: T('The gold is spoken for', 'Vàng đã có người giữ'), so: T('A new bond ranking second has little to fall back on.', 'Trái phiếu mới xếp hạng hai gần như không có gì để dựa.'), body: card(T('Gold inventory against secured claims, VND bn', 'Vàng tồn kho so với các khoản nợ có bảo đảm, tỷ đồng'), coverChart(), T('Banks assumed to lend at most 80% of gold value. Recovery includes other assets. My estimates.', 'Giả định ngân hàng cho vay tối đa 80% giá trị vàng. Thu hồi tính cả tài sản khác. Ước tính của tác giả.'))},
-      {id: 'return', title: T('Only one structure works', 'Chỉ một cấu trúc đáng làm'), so: T('A first claim on gold and a larger raise of 10,500.', 'Bảo đảm hạng nhất bằng vàng và huy động lớn hơn: 10.500.'), body: card(T('Annual return to 2031, by structure', 'Lợi suất hằng năm đến 2031, theo cấu trúc'), irrChart(), T('Scenarios weighted 30% downside, 50% base, 20% upside. “≈” values are read from the memo’s exhibit.', 'Trọng số 30% xấu, 50% cơ sở, 20% tốt. Giá trị “≈” đọc từ biểu đồ trong bản ghi nhớ.'))},
-      {id: 'verdict', num: '✓', title: T('What would change my answer', 'Điều gì khiến tôi đổi ý'), so: T('Five tests, all before April 2027.', 'Năm phép thử, đều trước tháng 4/2027.'), body: `<ol class="timeline">${timeline.map(([d, t]) => `<li><time>${d}</time><p>${t}</p></li>`).join('')}</ol>
-<ul class="terms">${[[n(10500), T('VND bn total raise', 'tỷ đồng tổng huy động')], [n(2500), T('VND bn secured convertible, 4 years', 'tỷ đồng trái phiếu chuyển đổi, 4 năm')], ['12%', T('annual cash coupon', 'lãi suất tiền mặt mỗi năm')], [T('1.5×', '1,5×'), T('gold cover, first claim', 'bảo đảm bằng vàng, hạng nhất')], [n(13060), T('VND conversion price', 'đồng, giá chuyển đổi')]].map(([v, l]) => `<li><strong>${v}</strong>${l}</li>`).join('')}</ul>
-${card(T('Base case after an 8,000 share issue, VND trillion', 'Kịch bản cơ sở sau khi phát hành 8.000 tỷ, nghìn tỷ đồng'), `<div class="minis">${columns(T('Net profit', 'Lợi nhuận ròng'), [2828, -8850, 100, 950, 1500, 2300, 2950], years)}${columns(T('Borrowings', 'Nợ vay'), [4223, 4300, 2000, 3900, 4600, 3300, 2000], years)}${columns(T('Shareholders’ equity', 'Vốn chủ sở hữu'), [13275, 3850, 11950, 12900, 13950, 15600, 17650], years)}</div>`, T('2025 actual, later years estimated.', '2025 là số thực, các năm sau là ước tính.'))}`}
+    assumptions: [
+      T('Scenario weights: 30% downside, 50% base, 20% upside.', 'Trọng số kịch bản: 30% xấu, 50% cơ sở, 20% tốt.'),
+      T('Banks lend at most 80% of gold value; bond recovery includes other assets.', 'Ngân hàng cho vay tối đa 80% giá trị vàng; thu hồi trái phiếu tính cả tài sản khác.'),
+      T('Terms for another look: VND 10,500bn raise, including a VND 2,500bn four-year convertible at 12%, first claim on 1.5× gold.', 'Điều khoản để xem xét lại: huy động 10.500 tỷ, gồm 2.500 tỷ trái phiếu chuyển đổi 4 năm, lãi 12%, bảo đảm hạng nhất bằng vàng 1,5×.'),
+      T('“≈” returns are read from the memo’s exhibit.', 'Lợi suất có dấu “≈” được đọc từ biểu đồ trong bản ghi nhớ.'),
+      T('Police confirmed in August 2026 that PNJ’s imports were lawful; the buy-back promises remain.', 'Tháng 8/2026 công an xác nhận hàng nhập của PNJ hợp pháp; cam kết mua lại vẫn còn.')
     ],
     sources: T('PNJ audited and quarterly statements and Q3 2026 update; VnEconomy, DNSE, VietnamBiz, Vietstock, 24HMoney, CafeF, VnExpress; Vietcap, MBS, Pinetree; Yahoo Finance; Decree 200/2026.', 'Báo cáo tài chính kiểm toán, báo cáo quý và cập nhật quý 3/2026 của PNJ; VnEconomy, DNSE, VietnamBiz, Vietstock, 24HMoney, CafeF, VnExpress; Vietcap, MBS, Pinetree; Yahoo Finance; Nghị định 200/2026.'),
-    next: [T('case-kiotviet.html', 'case-kiotviet.vi.html'), T('Next case: KiotViet', 'Hồ sơ tiếp: KiotViet')]
+    next: [T('case-kiotviet.html', 'case-kiotviet.vi.html'), T('Next: KiotViet', 'Tiếp: KiotViet')]
   });
 }
 
@@ -288,7 +259,7 @@ ${points.map(([label, m, a, cls]) => `<span class="pt ${cls}" style="left:${x(m)
 <span class="pt you" style="left:${x(355)}%;top:${y(415)}%" data-you hidden><b></b></span>
 </div>
 <div class="xaxis">${[0, 200, 400, 600, 800, 1000].map((v) => `<span style="left:${x(v)}%">${v}${v ? 'k' : ''}</span>`).join('')}</div>
-<p class="axis-title">${T('Paying merchants (across) · monthly revenue per merchant, VND (up)', 'Số khách trả phí (ngang) · doanh thu mỗi khách mỗi tháng, đồng (dọc)')}</p>
+<p class="axis-title">${T('Paying merchants (across), monthly revenue per merchant, VND (up)', 'Số khách trả phí (ngang), doanh thu mỗi khách mỗi tháng, đồng (dọc)')}</p>
 </div>
 <div class="sim" data-sim data-unit="${T('US$%m', '% triệu USD')}" data-yes="${T('Enough for US$200m', 'Đủ cho định giá 200 triệu USD')}" data-no="${T('Short of US$135m', 'Chưa tới 135 triệu USD')}" data-locale="${T('en-US', 'vi-VN')}" hidden>
 <p class="sim-title">${T('Try your own assumptions', 'Thử giả định của bạn')}</p>
@@ -303,38 +274,37 @@ function exitChart() {
   const nameNew = T('New investor (us)', 'Nhà đầu tư mới'), nameOld = T('Existing preferred', 'Cổ phần ưu đãi cũ'), nameOrd = T('Ordinary shares', 'Cổ phần phổ thông');
   const rows = [[T('Downside', 'Xấu'), 50, [10, 40, 0]], [T('Base', 'Cơ sở'), 200, [36, 0, 162]], [T('Upside', 'Tốt'), 535, [97, 0, 436]]];
   const cls = ['mine', 'old', 'ord'], names = [nameNew, nameOld, nameOrd];
-  return `<div class="exit">${rows.map(([name, total, parts]) => `<div class="exit-row"><h3>${name}<small>${usd(total)}</small></h3><div class="exit-bar">${parts.map((v, i) => v ? `<i class="${cls[i]}" style="width:${pct(v / max * 100)}%" ${tip(`${name} · ${names[i]}: ${usd(v)}`)}></i>` : '').join('')}</div><p><strong>${usd(parts[0])}</strong> <small>${T('back on US$10m', 'thu về từ 10 triệu USD')}</small></p></div>`).join('')}
+  return `<div class="exit">${rows.map(([name, total, parts]) => `<div class="exit-row"><h3>${name}<small>${usd(total)}</small></h3><div class="exit-bar">${parts.map((v, i) => v ? `<i class="${cls[i]}" style="width:${pct(v / max * 100)}%" ${tip(`${name}, ${names[i]}: ${usd(v)}`)}></i>` : '').join('')}</div><p><strong>${usd(parts[0])}</strong> <small>${T('back on US$10m', 'thu về từ 10 triệu USD')}</small></p></div>`).join('')}
 <p class="legend">${names.map((label, i) => `<span><i class="${cls[i]}"></i>${label}</span>`).join('')}</p></div>`;
 }
 
 function kiotviet() {
+  const checks = [T('Audited accounts', 'Báo cáo kiểm toán'), T('Who actually pays', 'Ai thực sự trả phí'), T('Retention by cohort', 'Giữ chân theo nhóm'), T('Revenue per merchant', 'Doanh thu mỗi khách'), T('2021 investor terms', 'Điều khoản vòng 2021')];
   return page({
     file: 'case-kiotviet.html', theme: 'kv', pdf: 'KiotViet_Growth_Brief.pdf',
     title: T('KiotViet: what is it worth?', 'KiotViet: đáng giá bao nhiêu?'),
     description: T('Minority growth investment case on KiotViet, told in charts: market, churn, unit economics, reverse valuation and exit.', 'Hồ sơ đầu tư cổ phần thiểu số vào KiotViet bằng biểu đồ: thị trường, khách rời bỏ, hiệu quả đơn vị, định giá ngược và thoái vốn.'),
-    hero: `<p class="deal-kicker">${T('Growth equity · Vietnam point-of-sale software', 'Đầu tư tăng trưởng · Phần mềm bán hàng Việt Nam')}</p>
-<h1>${T('US$200–300m?<br>I would pay up to US$45m.', '200–300 triệu USD?<br>Tôi chỉ trả tối đa 45.')}</h1>
-<p class="deal-verdict"><span>${T('My call', 'Kết luận')}</span>${T('Proceed to diligence, well below that range', 'Tiếp tục thẩm định, giá thấp hơn nhiều')}</p>
-<figure class="hero-chart"><figcaption>${T('Highest price that still earns 25% a year, US$ m', 'Giá mua tối đa để vẫn lãi 25%/năm, triệu USD')}</figcaption>${priceMax()}</figure>
-${stats([[T('US$10m', '10 triệu USD'), T('for 18%, senior preferred', 'đổi 18%, cổ phần ưu đãi')], [T('2×', '2×'), T('2026 EV/EBITDA, net of cash', 'EV/EBITDA 2026, trừ tiền mặt')], ['~30%', T('expected IRR, target 25%', 'IRR kỳ vọng, mục tiêu 25%')]])}`,
-    path: [
-      ['market', T('Big enough?', 'Thị trường đủ lớn?'), T('Modest: US$110–130m', 'Vừa phải: 110–130 triệu')],
-      ['growth', T('Still growing?', 'Còn tăng khách?'), T('Churn catches up', 'Khách rời đuổi kịp')],
-      ['unit', T('Does a customer pay back?', 'Một khách có lãi?'), T('Yes, in year two', 'Có, từ năm thứ hai')],
-      ['price', T('What does US$200m need?', 'Giá 200 triệu cần gì?'), T('Almost the whole market', 'Gần hết thị trường')],
-      ['exit', T('Who gets paid?', 'Ai được chia tiền?'), T('Preference protects downside', 'Ưu đãi che chắn rủi ro')]
+    screens: [
+      {id: 'question', step: T('Price', 'Giá'), field: true, title: T('US$200–300m?<br>I would pay up to 45.', '200–300 triệu USD?<br>Tôi chỉ trả tối đa 45.'), unit: T('Highest price that still earns 25% a year, US$ m', 'Giá mua tối đa để vẫn lãi 25% mỗi năm, triệu USD'), body: priceMax()},
+      {id: 'market', step: T('Market', 'Thị trường'), title: T('A small market with free rivals', 'Thị trường nhỏ, đối thủ miễn phí'), body: views('market', [
+        [T('Size, US$ m', 'Quy mô, triệu USD'), marketChart()],
+        [T('Entry price a month, VND', 'Giá gói thấp nhất mỗi tháng'), priceLadder()]
+      ])},
+      {id: 'growth', step: T('Growth', 'Tăng trưởng'), title: T('After 2027, merchant count stalls', 'Sau 2027, số khách gần đứng yên'), unit: T('Paying merchants, thousand', 'Khách trả phí, nghìn'), body: growthChart()},
+      {id: 'unit', step: T('Payback', 'Hoàn vốn'), title: T('Each merchant still pays back', 'Mỗi khách vẫn hoàn được vốn'), unit: T('Gross profit earned, as a multiple of the cost to win a merchant, by year', 'Lãi gộp tích lũy so với chi phí thu hút một khách, theo năm'), body: unitChart()},
+      {id: 'scale', step: T('US$200m', '200 triệu'), title: T('US$200m needs 610,000 merchants', 'Giá 200 triệu cần 610.000 khách'), unit: T('Revenue per merchant a month (up) by paying merchants (across), 2031', 'Doanh thu mỗi khách mỗi tháng (dọc) theo số khách trả phí (ngang), 2031'), body: scaleChart()},
+      {id: 'exit', step: T('Downside', 'Rủi ro'), title: T('Even the bad case returns the money', 'Kịch bản xấu vẫn thu lại vốn'), unit: T('US$10m in at a US$45m valuation: what comes back in 2031', 'Góp 10 triệu USD ở định giá 45: thu về bao nhiêu năm 2031'), body: exitChart()},
+      {id: 'call', step: T('Call', 'Kết luận'), field: true, title: T('Go to diligence, at up to US$45m', 'Thẩm định tiếp, giá tối đa 45 triệu'), body: `<ul class="triggers"><li><strong>${T('Up to US$55m', 'Trả tới 55 triệu')}</strong>${T('if the audit confirms revenue', 'nếu kiểm toán xác nhận doanh thu')}</li><li><strong>${T('Walk away', 'Rút lui')}</strong>${T('if over 45% of new merchants leave in year one', 'nếu năm đầu mất hơn 45% khách mới')}</li></ul>
+<ol class="timeline">${checks.map((t, i) => `<li><time>${i + 1}</time><p>${t}</p></li>`).join('')}</ol>`}
     ],
-    sections: [
-      {id: 'market', title: T('A real but contested market', 'Thị trường có thật nhưng đông đối thủ'), so: T('Rivals are cheap or free, yet KiotViet raised list prices 22–35%.', 'Đối thủ rẻ hoặc miễn phí, KiotViet vẫn tăng giá niêm yết 22–35%.'), body: `<div class="split">${card(T('Annual revenue, US$ m', 'Doanh thu hằng năm, triệu USD'), marketChart(), T('Light end of each bar: estimate range.', 'Đầu nhạt của mỗi thanh: khoảng ước tính.'))}${card(T('Entry price per month, VND', 'Giá gói thấp nhất mỗi tháng, đồng'), priceLadder(), T('Provider price lists, December 2026.', 'Bảng giá nhà cung cấp, tháng 12/2026.'))}</div>`},
-      {id: 'growth', title: T('From 2027, growth is nearly flat', 'Từ 2027, khách gần như không tăng'), so: T('So the case rests on revenue per merchant, not merchant count.', 'Vậy luận điểm dựa vào doanh thu mỗi khách, không phải số khách.'), body: card(T('Paying merchants, thousand, base case', 'Khách trả phí, nghìn, kịch bản cơ sở'), growthChart())},
-      {id: 'unit', title: T('Each merchant earns back its cost', 'Mỗi khách hoàn được chi phí'), so: T('How much it earns after that depends on retention.', 'Lãi nhiều hay ít sau đó tùy vào giữ chân khách.'), body: card(T('Cumulative gross profit ÷ acquisition cost', 'Lãi gộp cộng dồn ÷ chi phí thu hút khách'), unitChart(), T('My estimates.', 'Ước tính của tác giả.'))},
-      {id: 'price', title: T('US$200m needs 610,000–730,000 merchants', 'Giá 200 triệu cần 610–730 nghìn khách'), so: T('My upside case reaches about 500,000.', 'Kịch bản tốt của tôi chỉ đạt khoảng 500.000.'), body: card(T('What a 25% return requires by 2031', 'Để đạt 25%/năm, đến 2031 cần gì'), scaleChart(), T('Curve: US$135m revenue (34% EBITDA margin, 10.5× exit). VND 26,000 per US$.', 'Đường cong: doanh thu 135 triệu USD (biên EBITDA 34%, thoái vốn 10,5×). Tỷ giá 26.000.'))},
-      {id: 'exit', title: T('Structure limits the loss', 'Cấu trúc giao dịch giới hạn mức lỗ'), so: T('In the downside, the new money is repaid ahead of older preferred shares.', 'Kịch bản xấu: tiền mới được trả trước cổ phần ưu đãi cũ.'), body: card(T('2031 proceeds for US$10m invested at US$45m pre-money, US$ m', 'Tiền thu về 2031 khi góp 10 triệu USD ở định giá 45, triệu USD'), exitChart(), T('Bar length: net proceeds to all shareholders. The downside returns our money; base and upside multiply it.', 'Độ dài thanh: tiền ròng chia cho cổ đông. Kịch bản xấu vẫn thu lại vốn, cơ sở và tốt nhân vốn lên.'))},
-      {id: 'verdict', num: '✓', title: T('What I would check before signing', 'Cần kiểm tra gì trước khi ký'), so: T('FY2024 revenue is my estimate, so it comes first.', 'Doanh thu 2024 là tôi ước tính, nên kiểm trước tiên.'), body: `<ol class="timeline">${[['1', T('Audited FY2024–25 accounts', 'Báo cáo kiểm toán 2024–25')], ['2', T('Billing records: who actually pays', 'Dữ liệu thu phí: ai thực sự trả tiền')], ['3', T('Cohort retention', 'Tỷ lệ giữ chân theo nhóm')], ['4', T('Net revenue per merchant', 'Doanh thu ròng mỗi khách')], ['5', T('2021 shareholders’ agreement', 'Thỏa thuận cổ đông 2021')]].map(([d, t]) => `<li><time>${d}</time><p>${t}</p></li>`).join('')}</ol>
-<ul class="triggers"><li class="ok"><strong>${T('Pay up to US$55m', 'Trả tới 55 triệu USD')}</strong>${T('if audit confirms about VND 980bn revenue', 'nếu kiểm toán xác nhận doanh thu khoảng 980 tỷ')}</li><li class="bad"><strong>${T('Walk away', 'Rút lui')}</strong>${T('if first-year churn is above 45% or LTV/CAC below 2.0×', 'nếu năm đầu mất hơn 45% khách hoặc LTV/CAC dưới 2,0×')}</li></ul>`}
+    assumptions: [
+      T('2031 cases weighted 30% downside, 50% base, 20% upside; churn 45/22%, 35/18%, 28/13% (first year, then each year).', 'Trọng số 30% xấu, 50% cơ sở, 20% tốt; tỷ lệ rời 45/22%, 35/18%, 28/13% (năm đầu, sau đó mỗi năm).'),
+      T('US$200m needs US$135m revenue in 2031: 34% EBITDA margin, 10.5× exit, VND 26,000 per US$.', 'Giá 200 triệu cần doanh thu 135 triệu USD năm 2031: biên EBITDA 34%, thoái vốn 10,5×, tỷ giá 26.000.'),
+      T('Terms: US$10m for 18%, senior preferred, 2× 2026 EV/EBITDA net of cash; expected IRR about 30%. Walk away also if LTV/CAC is below 2.0×.', 'Điều khoản: 10 triệu USD đổi 18%, cổ phần ưu đãi ưu tiên, EV/EBITDA 2026 là 2× sau trừ tiền mặt; IRR kỳ vọng khoảng 30%. Cũng rút lui nếu LTV/CAC dưới 2,0×.'),
+      T('FY2024 revenue of about VND 980bn is my estimate; the company publishes no accounts.', 'Doanh thu 2024 khoảng 980 tỷ đồng là ước tính; công ty không công bố báo cáo tài chính.')
     ],
     sources: T('Forbes Vietnam (April 2023); EMIS; CafeBiz (October 2025); Cong An Da Nang (May 2026); Doanh Nghiep Hoi Nhap (July 2026); VnExpress; CafeF; provider price lists; multiples.vc.', 'Forbes Việt Nam (4/2023); EMIS; CafeBiz (10/2025); Công an Đà Nẵng (5/2026); Doanh nghiệp Hội nhập (7/2026); VnExpress; CafeF; bảng giá nhà cung cấp; multiples.vc.'),
-    next: [T('case-pnj.html', 'case-pnj.vi.html'), T('Next case: PNJ', 'Hồ sơ tiếp: PNJ')]
+    next: [T('case-pnj.html', 'case-pnj.vi.html'), T('Next: PNJ', 'Tiếp: PNJ')]
   });
 }
 

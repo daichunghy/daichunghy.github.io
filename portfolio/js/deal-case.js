@@ -25,17 +25,42 @@ for (const type of ['pointerover', 'focusin']) {
 addEventListener('scroll', hideTip, {passive: true});
 document.addEventListener('keydown', (event) => { if (event.key === 'Escape') hideTip(); });
 
-const scenarioButtons = [...document.querySelectorAll('[data-scenario]')];
-for (const button of scenarioButtons) {
+document.documentElement.classList.add('js');
+
+// Switch between two views of the same question.
+for (const button of document.querySelectorAll('[data-view]')) {
   button.addEventListener('click', () => {
-    for (const other of scenarioButtons) {
-      const on = other === button;
-      other.classList.toggle('on', on);
-      other.setAttribute('aria-pressed', String(on));
-    }
-    for (const list of document.querySelectorAll('[data-drivers]')) list.hidden = list.dataset.drivers !== button.dataset.scenario;
+    const group = button.closest('.views');
+    for (const other of group.querySelectorAll('[data-view]')) other.setAttribute('aria-pressed', String(other === button));
+    for (const panel of group.querySelectorAll('[data-panel]')) panel.hidden = panel.dataset.panel !== button.dataset.view;
   });
 }
+
+// Progress rail: mark the screen in view and let its chart draw in.
+const screens = [...document.querySelectorAll('.screen')];
+const steps = [...document.querySelectorAll('.steps a')];
+function track() {
+  let current = 0;
+  screens.forEach((screen, i) => {
+    const top = screen.getBoundingClientRect().top;
+    if (top < innerHeight * 0.75) screen.classList.add('seen');
+    if (top < innerHeight * 0.5) current = i;
+  });
+  steps.forEach((step, i) => {
+    step.classList.toggle('done', i < current);
+    if (i === current) step.setAttribute('aria-current', 'true'); else step.removeAttribute('aria-current');
+  });
+}
+addEventListener('scroll', track, {passive: true});
+addEventListener('resize', track);
+requestAnimationFrame(track);
+
+// Left and right arrows move between screens.
+addEventListener('keydown', (event) => {
+  if (event.target.closest?.('input') || !['ArrowRight', 'ArrowLeft'].includes(event.key)) return;
+  const at = steps.findIndex((step) => step.hasAttribute('aria-current'));
+  screens[at + (event.key === 'ArrowRight' ? 1 : -1)]?.scrollIntoView();
+});
 
 const sim = document.querySelector('[data-sim]');
 if (sim) {
