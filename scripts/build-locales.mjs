@@ -5,8 +5,7 @@ import {fileURLToPath} from 'node:url';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const base='https://daichunghy.github.io/portfolio/';
 const names=['index','about','projects','case-ai-sales-agent','case-workflow-automation','research-hotel','research-ev','research-virtual-influencers','research-nutrition','research-motorbike-ban','research-hotel-prca','research-hotel-value','research-leveraging-influencer','research-buffet','research-psych-ownership','research-arts-workshop'];
-// Investment cases are generated in both languages by build-deal-cases.mjs; listed here so links localise.
-const files=new Set([...names,'case-pnj','case-kiotviet'].map(n=>n+'.html'));
+const files=new Set(names.map(n=>n+'.html'));
 const norm=s=>s.replace(/\s+/g,' ').trim();
 const decode=s=>s.replace(/&#x([0-9a-f]+);/gi,(_,n)=>String.fromCodePoint(parseInt(n,16))).replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(Number(n))).replace(/&nbsp;/g,' ').replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -74,7 +73,10 @@ export async function buildLocales(){
  };
  for(const name of names){
   const file=name+'.html',source=clean(await fs.readFile(path.join(root,'portfolio',file),'utf8'));
-  let vi=source.split(pieces).map(part=>{
+  // The investment-case tiles stay in English in both locales, like the case pages.
+  const kept=[];
+  const masked=source.replace(/<div class="deal-cards" lang="en">[\s\S]*?\n<\/div>/g,block=>`<!--keep${kept.push(block)-1}-->`);
+  let vi=masked.split(pieces).map(part=>{
    if(!part)return '';
    if(/^<!--|^<!|^<script|^<style/i.test(part))return part;
    if(part.startsWith('<')){
@@ -85,6 +87,7 @@ export async function buildLocales(){
    }
    return translate(part);
   }).join('');
+  vi=vi.replace(/<!--keep(\d+)-->/g,(_,i)=>kept[i]);
   vi=localizeJsonLd(vi,file,dictionary);
   // The home page's legacy profile-anchor redirects stay in the chosen locale.
   vi=vi.replace("new URL('about.html#'","new URL('about.vi.html#'");

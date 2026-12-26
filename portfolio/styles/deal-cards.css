@@ -9,7 +9,8 @@
 .deal-card.kv{background:#006b4b}
 .deal-card>strong{display:block;font-size:clamp(30px,3.4vw,46px);font-weight:750;font-stretch:112%;line-height:1.04;letter-spacing:-.028em;text-wrap:balance}
 .deal-bars{display:block}
-.deal-bar{display:grid;grid-template-columns:88px minmax(0,1fr) 112px;gap:12px;align-items:center;margin-top:10px;font-size:13px}
+.deal-caption{display:block;margin-bottom:6px;font-size:13px;opacity:.85}
+.deal-bar{display:grid;grid-template-columns:112px minmax(0,1fr) 112px;gap:12px;align-items:center;margin-top:10px;font-size:13px}
 .deal-bar i{position:relative;display:block;height:22px}
 .deal-bar b{position:absolute;left:0;top:0;bottom:0;background:#ffffff80;transform-origin:left;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .deal-bar b.over,.deal-bar b.mine{background:#fff}
@@ -18,4 +19,4 @@
 .deal-bar em{font-style:normal;font-weight:750;text-align:right;white-space:nowrap}
 @media(prefers-reduced-motion:no-preference){.deal-card:hover b,.deal-card:focus-visible b{transform:scaleX(1.06)}}
 @media(max-width:880px){.deal-cards{grid-template-columns:1fr}.deal-home{padding-top:55px}.deal-card{min-height:0;gap:36px}}
-@media(max-width:480px){.deal-card{padding:22px}.deal-bar{grid-template-columns:74px minmax(0,1fr) 94px;gap:8px;font-size:12px}}
+@media(max-width:480px){.deal-card{padding:22px}.deal-bar{grid-template-columns:96px minmax(0,1fr) 92px;gap:8px;font-size:12px}}
