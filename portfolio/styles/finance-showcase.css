@@ -27,3 +27,4 @@
 @media(max-width:980px){#finance-projects .fp-grid{grid-template-columns:1fr}}
 #finance-projects .fp-links{gap:18px}
 #finance-projects .fp-links a{display:inline-block;background:none;padding:4px 0;border:0;min-height:0;margin:0}
+.fp-chart rect.up{fill:#3d7a5a}
