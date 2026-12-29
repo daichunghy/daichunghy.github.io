@@ -319,3 +319,46 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
   .growth-col em{font-size:13px}
 }
 .nline .ceiling em{line-height:1.15}
+
+/* Columns around zero: month-end cash, and profit beside cash flow. */
+.cash,.conversion{flex:1;min-height:0;display:flex;flex-direction:column}
+.cols{flex:1;min-height:240px;display:flex;gap:clamp(4px,1.4vw,22px)}
+.conversion .cols{gap:clamp(20px,6vw,96px)}
+.cols-group{flex:1;min-width:0;display:flex;flex-direction:column;text-align:center}
+.cols-group strong{font-size:14px;margin-top:10px}
+.cols-plot{position:relative;flex:1;min-height:0;display:flex;gap:2px;margin-block:24px}
+.cols-zero{position:absolute;left:0;right:0;border-top:1px solid currentColor;opacity:.45}
+.cols-bar{position:relative;flex:1;min-width:0}
+.cols-bar i{position:absolute;left:0;right:0;min-height:2px}
+.cols-bar em{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-style:normal;font-weight:750;font-size:clamp(11px,1.2vw,17px);line-height:20px}
+.cols-bar em[style^="bottom"]{margin-bottom:3px}
+.cols-bar em[style^="top"]{margin-top:3px}
+.cash .none i,.k-none{background:#fff}.cash .none.neg i{background:#ff8a5c}.cash .paid i,.k-paid{background:#ffc53d}
+.conversion .cols-bar em{font-size:clamp(14px,2vw,28px);line-height:32px}
+.conversion .profit i,.k-profit{background:#000}.conversion .ocf i,.k-ocf{background:var(--b)}
+.field .legend{color:#fff}
+
+/* Labelled horizontal bars. */
+.hbars{flex:1;display:flex;flex-direction:column;justify-content:center;gap:clamp(14px,3.4vh,34px)}
+.hbar{display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px;align-items:center}
+.hbar h3,.ladder h3{font-size:18px;line-height:1.25}
+.hbar h3 small,.ladder h3 small{display:block;font-size:13px;font-weight:400;color:var(--quiet)}
+.hbar-track{position:relative;height:clamp(30px,6vh,56px);margin-right:120px}
+.hbar-track i,.hbar-track u{position:absolute;top:0;bottom:0;background:var(--a)}
+.hbar-track i{left:0}
+.hbar-track u{opacity:.45}
+.hbar.muted i,.hbar.muted u{background:#b9bfc4}
+.hbar.key i,.hbar.key u{background:var(--b)}
+.hbar em{position:absolute;top:50%;transform:translateY(-50%);margin-left:12px;white-space:nowrap;font-style:normal;font-weight:750;font-size:clamp(18px,2.4vw,32px)}
+
+@media(max-width:860px){
+  .cash,.conversion{flex:none;height:56svh;min-height:380px}
+  .cash .cols{gap:2px}
+  .cash .cols-bar em{display:none}
+  .cash .cols-group:nth-child(3) .cols-bar em,.cash .cols-group:nth-child(12) .cols-bar em{display:block}
+  .cash .cols-group strong{font-size:10px}
+  .hbar{grid-template-columns:1fr;gap:6px}
+  .hbar-track{margin-right:88px;height:30px}
+}
+.wf-col.total.down .wf-bar{background:var(--b)}
+@media(min-width:861px){.ladder .range-row{grid-template-columns:230px minmax(0,1fr);padding-block:clamp(2px,1.2vh,12px)}}

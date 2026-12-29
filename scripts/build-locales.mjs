@@ -73,10 +73,7 @@ export async function buildLocales(){
  };
  for(const name of names){
   const file=name+'.html',source=clean(await fs.readFile(path.join(root,'portfolio',file),'utf8'));
-  // The investment-case tiles stay in English in both locales, like the case pages.
-  const kept=[];
-  const masked=source.replace(/<div class="deal-cards" lang="en">[\s\S]*?\n<\/div>/g,block=>`<!--keep${kept.push(block)-1}-->`);
-  let vi=masked.split(pieces).map(part=>{
+  let vi=source.split(pieces).map(part=>{
    if(!part)return '';
    if(/^<!--|^<!|^<script|^<style/i.test(part))return part;
    if(part.startsWith('<')){
@@ -87,7 +84,6 @@ export async function buildLocales(){
    }
    return translate(part);
   }).join('');
-  vi=vi.replace(/<!--keep(\d+)-->/g,(_,i)=>kept[i]);
   vi=localizeJsonLd(vi,file,dictionary);
   // The home page's legacy profile-anchor redirects stay in the chosen locale.
   vi=vi.replace("new URL('about.html#'","new URL('about.vi.html#'");
