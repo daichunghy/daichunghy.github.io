@@ -1,249 +1,73 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="deal-root">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vinamilk valuation case</title>
-<meta name="claude:search" content="An independent portfolio case study page about valuing Vinamilk (HOSE: VNM) with a discounted cash flow model and peer multiples. Readers see a valuation range chart against the share price, a chart of the long-run growth each case assumes, scenario assumptions and a sensitivity heat grid. It reads like an equity research tear sheet, with a deep blue opening band and white sections.">
-<meta name="description" content="A three-statement DCF valuation of Vinamilk (HOSE: VNM) from public filings: base case VND 72,800 against a VND 53,200 share price, and what the price implies.">
-<meta name="theme-color" content="#0a2fa8">
-<link rel="canonical" href="https://daichunghy.github.io/portfolio/case-vinamilk-valuation.html">
-<link rel="icon" href="assets/favicon.svg">
-<style>
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0b1026);--ink:light-dark(#14213d,#f3efe3);--muted:light-dark(#5b6478,#a9b1c7);
---soft:light-dark(#e8eefc,#101a44);--acc:light-dark(#0a2fa8,#8fa8ff);
---acc2:light-dark(#d4462a,#ff8f73);--bar:light-dark(#bccbf2,#2a3a7a);--paper:light-dark(#ffffff,#121a3a);
---deep:light-dark(#0a2fa8,#0a1a5c);--lt:#f2f5ff}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Calibri,"Segoe UI",Carlito,Arial,sans-serif;overflow-x:clip}
-a{color:var(--acc)}
-.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
-header.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:22px;font-size:15px}
-header.top a{text-decoration:none;color:var(--muted)}header.top a:hover{color:var(--ink)}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(20px,4vw,48px) clamp(28px,4vw,56px)}
-.kicker{color:var(--acc);font-weight:700;font-size:15px;margin:0 0 10px}
-h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 18px;letter-spacing:-.01em}
-.lede{font-size:19px;margin:0 0 22px;max-width:36em}
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px;margin:0}
-.facts dt{font-size:14px;color:var(--muted)}.facts dd{margin:2px 0 0;font-size:24px;font-weight:700;line-height:1.2}
-.facts dd.acc{color:var(--acc)}
-.heroband{background:var(--deep);color:var(--lt)}
-.heroband header.top a{color:rgba(242,245,255,.78)}.heroband header.top a:hover{color:#fff}
-.heroband .kicker{color:#b9c8ff}.heroband .lede{color:var(--lt)}
-.heroband .facts dt{color:rgba(242,245,255,.75)}.heroband .facts dd{color:#fff}.heroband .facts dd.acc{color:#fff;font-size:30px}
-.indep{font-size:14px;color:rgba(242,245,255,.72);margin:18px 0 0}
-.ff{color:var(--ink)}
-.btns{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 0}
-.btns a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:22px;background:#fff;color:var(--deep);font-weight:700;text-decoration:none}
-.btns a.alt{background:rgba(255,255,255,.14);color:#fff}
-.gbars{display:grid;gap:10px}
-.grow{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4em;gap:12px;align-items:center;font-size:15px}
-.gtrack{position:relative;height:22px}
-.gzero{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--muted)}
-.gfill{position:absolute;top:0;height:22px;border-radius:6px;background:var(--bar)}
-.grow.base .gfill{background:var(--acc)}.grow.imp .gfill{background:var(--acc2)}
-.grow.imp{font-weight:700;color:var(--acc2)}
-.grow em{font-style:normal;text-align:right;font-weight:700}
-figure{margin:0}
-.ff{background:var(--paper);border-radius:22px;padding:clamp(18px,3vw,30px);box-shadow:0 18px 40px -24px rgba(20,40,70,.35)}
-.ff figcaption{font-weight:700;font-size:16px;margin-bottom:4px}
-.ff .sub{font-size:14px;color:var(--muted);margin:0 0 18px}
-.ffrow{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:12px;align-items:center;margin-bottom:16px}
-.ffrow span{font-size:14px;line-height:1.25}
-.track{position:relative;height:30px}
-.rng{position:absolute;top:6px;height:18px;border-radius:9px;background:var(--bar)}
-.rng.main{background:var(--acc)}
-.dot{position:absolute;top:3px;width:4px;height:24px;border-radius:2px;background:var(--ink);transform:translateX(-2px)}
-.rng b{position:absolute;top:-1px;font-size:12px;font-weight:700;white-space:nowrap;color:var(--muted);transform:translateY(-100%)}
-.price{position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--acc2);border-radius:2px}
-.ffplot{position:relative}
-.ffplot .pricelab{position:absolute;bottom:-28px;transform:translateX(-50%);font-size:13px;font-weight:700;color:var(--acc2);white-space:nowrap}
-.axis{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:12px;margin-top:34px;font-size:12px;color:var(--muted)}
-.axis div{display:flex;justify-content:space-between}
-.band{padding-block:clamp(36px,5vw,72px)}
-.band.blue{background:var(--soft)}
-h2{font-size:clamp(26px,3.2vw,36px);line-height:1.1;margin:0 0 14px}
-h3{font-size:19px;margin:0 0 6px}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
-.prose p{margin:0 0 14px;max-width:38em}
-.mbars{display:grid;gap:10px}
-.mrow{display:grid;grid-template-columns:7em minmax(0,1fr) 3.6em;gap:12px;align-items:center;font-size:15px}
-.mrow .fill{height:22px;border-radius:6px;background:var(--bar)}
-.mrow.now .fill{background:var(--acc)}
-.mrow.imp .fill{background:var(--acc2)}
-.mrow.imp{font-weight:700;color:var(--acc2);margin-top:6px}
-.mrow em{font-style:normal;text-align:right;font-weight:700}
-.note{font-size:14px;color:var(--muted);margin-top:12px}
-.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 40px;margin-top:22px}
-.steps p{margin:0;color:var(--ink)}
-.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
-.case{background:var(--soft);border-radius:18px;padding:22px}
-.case.base{background:var(--acc);color:var(--bg)}
-.case.base .k{color:var(--bg);opacity:.8}
-.case h3{font-size:17px}
-.case .v{font-size:36px;font-weight:700;line-height:1.1;margin:4px 0 14px}
-.case dl{margin:0;display:grid;gap:8px;font-size:15px}
-.case dt{font-size:13px}.k{color:var(--muted)}.case dd{margin:0;font-weight:700}
-.grid5{display:grid;grid-template-columns:5.2em repeat(5,minmax(0,1fr));gap:6px;margin-top:18px;font-size:15px}
-.grid5 div{padding:11px 4px;text-align:center;border-radius:8px}
-.grid5 .h{font-weight:700;color:var(--muted);background:none;font-size:13px}
-.grid5 .c{font-weight:700}
-.grid5 .mid{outline:3px solid var(--ink);outline-offset:-3px}
-.risks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 40px;margin-top:22px}
-.risks p{margin:0}
-.limits{font-size:15px;color:var(--muted)}
-.limits ul{padding-left:18px;margin:8px 0 0}.limits li{margin-bottom:6px}
-footer{padding-block:28px 40px;font-size:14px;color:var(--muted)}
-@media(max-width:860px){.hero,.two{grid-template-columns:minmax(0,1fr)}.cases{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.steps,.risks{grid-template-columns:minmax(0,1fr)}.ffrow,.axis{grid-template-columns:7em minmax(0,1fr)}.facts dd{font-size:21px}.grid5{font-size:13px;gap:4px}.grid5 div{padding:9px 2px}}
-</style>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="theme-color" content="#4a1c55"/>
+<title>The share price assumes Vinamilk will shrink | Dai Chung Hy</title>
+<meta name="description" content="Vinamilk (HOSE: VNM) equity valuation in charts: valuation range, recovery, reverse DCF, scenarios, equity bridge, sensitivity and what would change the view."/>
+<meta property="og:type" content="article"/>
+<meta property="og:site_name" content="Dai Chung Hy | Đái Chung Hy"/>
+<meta property="og:title" content="The share price assumes Vinamilk will shrink"/>
+<meta property="og:description" content="Vinamilk (HOSE: VNM) equity valuation in charts: valuation range, recovery, reverse DCF, scenarios, equity bridge, sensitivity and what would change the view."/>
+<meta property="og:url" content="https://daichunghy.github.io/portfolio/case-vinamilk-valuation.html"/>
+<meta property="og:image" content="https://daichunghy.github.io/portfolio/assets/og-portfolio-card.jpg"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta property="og:locale" content="en_US"/>
+<link rel="canonical" href="https://daichunghy.github.io/portfolio/case-vinamilk-valuation.html"/>
+<link rel="icon" href="assets/favicon.svg"/>
+<link rel="stylesheet" href="styles/deal-case.css?v=deal6"/>
+<script type="module" src="js/deal-case.js?v=deal2"></script>
 </head>
-<body>
-<div class="heroband"><div class="wrap">
-<header class="top"><a href="index.html#finance-projects">← Finance projects</a><a href="projects.html">All cases and studies ↗</a></header>
-<section class="hero">
-<div>
-<p class="kicker">Equity valuation, December 2026</p>
-<h1>Vinamilk (HOSE: VNM): the price assumes the business will shrink</h1>
-<p class="lede">Base-case DCF value is VND 72,800 per share, 37% above the VND 53,200 close on 25 December 2026. On base cash flows, the price implies free cash flow falling about 2.2% a year after 2031.</p>
-<dl class="facts">
-<div><dt>Base-case value per share</dt><dd class="acc">VND 72,800</dd></div>
-<div><dt>Share price, 25 Dec 2026</dt><dd>VND 53,200</dd></div>
-<div><dt>Bear to bull range</dt><dd>51,200 to 87,300</dd></div>
-<div><dt>Growth implied by the price</dt><dd>−2.2% a year</dd></div>
-</dl>
-<div class="btns"><a href="assets/projects/Vinamilk_valuation_report.pdf">Read the report ↗</a><a class="alt" href="assets/projects/Vinamilk_3statement_DCF.xlsx">Get the Excel model ↓</a></div>
-<p class="indep">Independent analysis by Dai Chung Hy from public filings. Not affiliated with or endorsed by Vinamilk.</p>
-</div>
-<figure class="ff" aria-label="Valuation ranges compared with the share price">
-<figcaption>Value per share by method versus share price</figcaption>
-<p class="sub">VND thousand per share</p>
-<div class="ffplot" id="ff"></div>
-<div class="axis"><span></span><div id="ax"></div></div>
-</figure>
-</section>
-</div></div>
+<body class="deal deal-vnm">
+<header class="top">
+<a class="back" href="projects.html#finance-projects" aria-label="Back to portfolio">← <span>Portfolio</span></a>
+<nav class="cases" aria-label="Finance projects"><a href="case-pnj.html">PNJ</a><a href="case-kiotviet.html">KiotViet</a><a href="case-vinamilk-valuation.html" aria-current="page">VNM DCF</a><a href="case-vinamilk-dashboard.html">VNM plan</a></nav>
+<a class="pdf" href="assets/projects/Vinamilk_valuation_report.pdf">PDF ↗</a>
+</header>
+<main>
+<section class="screen field" id="question" aria-labelledby="question-h">
+<div class="screen-head"><h1 id="question-h">The share price assumes<br>Vinamilk will shrink</h1><p>Value per share by method, VND thousand. The base case is 72.8, 37% above the close on 25 December 2026.</p></div>
+<div class="stage"><div class="field-chart"><div class="ff-row"><h3>Discounted cash flow<small>Bear to bull</small></h3><div class="ff-track" data-tip="Discounted cash flow: VND 51.2 to 87.3 thousand a share" tabindex="0"><i style="left:11.273%;width:65.636%"></i><b style="left:50.545%"></b><em class="lo" style="left:11.273%">51.2</em><em class="hi" style="left:76.909%">87.3</em><s style="left:14.909%"></s></div></div><div class="ff-row"><h3>DCF, rates moved<small>WACC and growth ±1 point, base case</small></h3><div class="ff-track" data-tip="DCF, rates moved: VND 60.3 to 94.2 thousand a share" tabindex="0"><i style="left:27.818%;width:61.637%"></i><b style="left:50.545%"></b><em class="lo" style="left:27.818%">60.3</em><em class="hi" style="left:89.455%">94.2</em><s style="left:14.909%"></s></div></div><div class="ff-row"><h3>Peer price to earnings<small>Vietnam to regional median</small></h3><div class="ff-track" data-tip="Peer price to earnings: VND 55.6 to 69.7 thousand a share" tabindex="0"><i style="left:19.273%;width:25.636%"></i><em class="lo" style="left:19.273%">55.6</em><em class="hi" style="left:44.909%">69.7</em><s style="left:14.909%"></s></div></div><div class="ff-row"><h3>Broker targets<small>November 2026</small></h3><div class="ff-track" data-tip="Broker targets: VND 68.6 to 74.7 thousand a share" tabindex="0"><i style="left:42.909%;width:11.091%"></i><em class="lo" style="left:42.909%">68.6</em><em class="hi" style="left:54%">74.7</em><s style="left:14.909%"></s></div></div>
+<p class="legend"><span><i class="k-price"></i>Market price 53.2</span><span><i class="k-base"></i>Base-case value 72.8</span></p></div></div>
 
-<section class="band">
-<div class="wrap two">
-<div class="prose">
-<h2>Thesis</h2>
-<p>Growth returned in 2026. Nine-month revenue rose 14.7% to VND 53.5 trillion and net profit 30.6% to VND 8.6 trillion (VAS). Cash and deposits stood at VND 26.5 trillion against VND 8.5 trillion of borrowings on 30 September 2026.</p>
-<p>The market still prices decline. Holding the base-case cash flows and a 10.0% WACC, VND 53,200 requires terminal growth of −2.2%, against 2.0% to 2.5% in broker models and 2.5% in the base case.</p>
-</div>
-<div>
-<h3>Growth after 2031</h3>
-<div class="gbars" id="gb"></div>
-<p class="note">Terminal growth rate used in each case, and the rate the share price implies on base-case cash flows.</p>
-</div>
-</div>
 </section>
+<section class="screen" id="results" aria-labelledby="results-h">
+<div class="screen-head"><h2 id="results-h">Growth returned in 2026, then slowed</h2><p>Net revenue by quarter, VND bn, Vietnamese standards. From 2021 to 2025 it grew only 1.1% a year.</p></div>
+<div class="stage"><div class="conversion"><div class="cols" role="img" aria-label="Net revenue rose 25, 13 and 9 percent on the year in the first three quarters of 2026."><div class="cols-group"><div class="cols-plot"><i class="cols-zero" style="bottom:0%"></i><span class="cols-bar profit"><i style="bottom:0%;height:63.098%" data-tip="Q1 2025 net revenue: VND 12,935bn" tabindex="0"></i><em style="bottom:63.098%">12,935</em></span><span class="cols-bar ocf"><i style="bottom:0%;height:78.776%" data-tip="Q1 2026 net revenue: VND 16,149bn" tabindex="0"></i><em style="bottom:78.776%">16,149</em></span></div><strong>Q1: +25%</strong></div><div class="cols-group"><div class="cols-plot"><i class="cols-zero" style="bottom:0%"></i><span class="cols-bar profit"><i style="bottom:0%;height:81.585%" data-tip="Q2 2025 net revenue: VND 16,725bn" tabindex="0"></i><em style="bottom:81.585%">16,725</em></span><span class="cols-bar ocf"><i style="bottom:0%;height:91.937%" data-tip="Q2 2026 net revenue: VND 18,847bn" tabindex="0"></i><em style="bottom:91.937%">18,847</em></span></div><strong>Q2: +13%</strong></div><div class="cols-group"><div class="cols-plot"><i class="cols-zero" style="bottom:0%"></i><span class="cols-bar profit"><i style="bottom:0%;height:82.698%" data-tip="Q3 2025 net revenue: VND 16,953bn" tabindex="0"></i><em style="bottom:82.698%">16,953</em></span><span class="cols-bar ocf"><i style="bottom:0%;height:90.073%" data-tip="Q3 2026 net revenue: VND 18,465bn" tabindex="0"></i><em style="bottom:90.073%">18,465</em></span></div><strong>Q3: +9%</strong></div></div>
+<p class="legend"><span><i class="k-profit"></i>2025</span><span><i class="k-ocf"></i>2026</span></p></div></div>
 
-<section class="band blue">
-<div class="wrap">
-<h2>Method</h2>
-<div class="steps">
-<div><h3>Data</h3><p>IFRS consolidated accounts for FY2024 and FY2025 (Annual Report 2025, audited by KPMG), VAS results for 2021 to 2025 and every quarter to Q3 2026.</p></div>
-<div><h3>Forecast</h3><p>A linked three-statement model for each scenario, 2026E to 2031E, with balance sheet checks. 2026E adds a fourth quarter grown at the Q3 rate; 2027E and 2028E use the median of six broker forecasts.</p></div>
-<div><h3>Discount rate</h3><p>Risk-free rate 4.49% (10-year bond, 25 Dec 2026), beta 0.75, equity risk premium 8.13% (Damodaran, Jan 2026), pre-tax cost of debt 4.6%. WACC 10.0%. Free cash flow to firm for 2027E to 2031E is discounted to 31 December 2026.</p></div>
-<div><h3>Equity bridge</h3><p>Enterprise value of VND 139.7 trillion, plus cash and deposits, minus the November 2026 dividend, borrowings and minority interest, gives equity of VND 152.1 trillion.</p></div>
-</div>
-</div>
 </section>
+<section class="screen" id="implied" aria-labelledby="implied-h">
+<div class="screen-head"><h2 id="implied-h">The market still prices decline</h2><p>Cash flow growth a year after 2031. Brokers use 2.0% to 2.5%; VND 53,200 only works at −2.2%.</p></div>
+<div class="stage"><div class="conversion implied"><div class="cols" role="img" aria-label="Terminal growth is 2.0 percent in the bear case, 2.5 in the base case and 3.0 in the bull case. The share price implies minus 2.2 percent."><div class="cols-group"><div class="cols-plot"><i class="cols-zero" style="bottom:45.455%"></i><span class="cols-bar up"><i style="bottom:45.455%;height:30.303%" data-tip="Bear: 2.0% a year after 2031" tabindex="0"></i><em style="bottom:75.758%">2.0%</em></span></div><strong>Bear</strong></div><div class="cols-group"><div class="cols-plot"><i class="cols-zero" style="bottom:45.455%"></i><span class="cols-bar up"><i style="bottom:45.455%;height:37.879%" data-tip="Base: 2.5% a year after 2031" tabindex="0"></i><em style="bottom:83.333%">2.5%</em></span></div><strong>Base</strong></div><div class="cols-group"><div class="cols-plot"><i class="cols-zero" style="bottom:45.455%"></i><span class="cols-bar up"><i style="bottom:45.455%;height:45.455%" data-tip="Bull: 3.0% a year after 2031" tabindex="0"></i><em style="bottom:90.909%">3.0%</em></span></div><strong>Bull</strong></div><div class="cols-group"><div class="cols-plot"><i class="cols-zero" style="bottom:45.455%"></i><span class="cols-bar down neg"><i style="bottom:12.121%;height:33.333%" data-tip="Share price implies: −2.2% a year after 2031" tabindex="0"></i><em style="top:87.879%">−2.2%</em></span></div><strong>Share price implies</strong></div></div></div></div>
 
-<section class="band">
-<div class="wrap">
-<h2>Scenarios, 2027E to 2031E</h2>
-<div class="cases" id="cs"></div>
-<p class="note">Weighting bear 25%, base 50% and bull 25% gives VND 71,000 per share. Gross margins are on the IFRS basis.</p>
-</div>
 </section>
+<section class="screen" id="scenarios" aria-labelledby="scenarios-h">
+<div class="screen-head"><h2 id="scenarios-h">Only the bear case is below the price</h2><p>Value per share, VND. Weighted 25% bear, 50% base and 25% bull, it is 71,007.</p></div>
+<div class="stage"><div class="big-cols"><i class="raise" style="--at:53.2"><em>Market price 53,200</em></i><div class="big-col"><span class="big-plot"><i class="over" style="height:51.19%" data-tip="Bear: VND 51,190 a share" tabindex="0"></i><em style="bottom:51.19%">51,190</em></span><strong>Bear</strong><small>Sales +1.5% a year, margin 27.4%</small></div><div class="big-col"><span class="big-plot"><i class="" style="height:72.777%" data-tip="Base: VND 72,777 a share" tabindex="0"></i><em style="bottom:72.777%">72,777</em></span><strong>Base</strong><small>Sales +6.4% to 4.5%, margin 28.9%</small></div><div class="big-col"><span class="big-plot"><i class="" style="height:87.284%" data-tip="Bull: VND 87,284 a share" tabindex="0"></i><em style="bottom:87.284%">87,284</em></span><strong>Bull</strong><small>Sales +7.5% to 6.0%, margin 30.0%</small></div></div></div>
 
-<section class="band blue">
-<div class="wrap two">
-<div class="prose">
-<h2>Sensitivity</h2>
-<p>Value after 2031 is 71% of enterprise value, so the discount rate and long-run growth dominate. Across a WACC of 9.0% to 11.0% and terminal growth of 1.5% to 3.5%, value ranges from VND 60,300 to 94,200.</p>
-<p>At the base-case value the shares would trade at 9.8 times 2026E EBITDA and 15.5 times 2026E earnings.</p>
-</div>
-<div>
-<h3>Base-case value, VND thousand</h3>
-<p class="note" style="margin-top:0">Rows: WACC. Columns: terminal growth. Base case outlined.</p>
-<div class="grid5" id="sg"></div>
-</div>
-</div>
 </section>
+<section class="screen" id="bridge" aria-labelledby="bridge-h">
+<div class="screen-head"><h2 id="bridge-h">From enterprise value to equity</h2><p>Base case, VND bn. The value after 2031 is 71% of enterprise value.</p></div>
+<div class="stage"><ol class="wf"><li class="wf-col total" style="--from:0;--size:78.497"><span class="wf-label">Enterprise value</span><span class="wf-plot"><i class="wf-zero" style="--at:0"></i><i class="wf-bar" data-tip="Enterprise value: 139,724 VND bn" tabindex="0"></i><em>139,724</em></span></li><li class="wf-col up" style="--from:78.497;--size:14.909"><span class="wf-label">Cash and deposits</span><span class="wf-plot"><i class="wf-zero" style="--at:0"></i><i class="wf-bar" data-tip="Cash and deposits: 26,538 VND bn" tabindex="0"></i><em>+26,538</em></span></li><li class="wf-col down" style="--from:90.47;--size:2.936"><span class="wf-label">Dividend paid</span><span class="wf-plot"><i class="wf-zero" style="--at:0"></i><i class="wf-bar" data-tip="Dividend paid: −5,225 VND bn" tabindex="0"></i><em>−5,225</em></span></li><li class="wf-col up" style="--from:90.47;--size:1.338"><span class="wf-label">Q4 2026 cash flow</span><span class="wf-plot"><i class="wf-zero" style="--at:0"></i><i class="wf-bar" data-tip="Q4 2026 cash flow: 2,382 VND bn" tabindex="0"></i><em>+2,382</em></span></li><li class="wf-col up" style="--from:91.808;--size:0.538"><span class="wf-label">Investments</span><span class="wf-plot"><i class="wf-zero" style="--at:0"></i><i class="wf-bar" data-tip="Investments: 957 VND bn" tabindex="0"></i><em>+957</em></span></li><li class="wf-col down" style="--from:87.581;--size:4.765"><span class="wf-label">Borrowings</span><span class="wf-plot"><i class="wf-zero" style="--at:0"></i><i class="wf-bar" data-tip="Borrowings: −8,482 VND bn" tabindex="0"></i><em>−8,482</em></span></li><li class="wf-col down" style="--from:85.45;--size:2.131"><span class="wf-label">Minority interest</span><span class="wf-plot"><i class="wf-zero" style="--at:0"></i><i class="wf-bar" data-tip="Minority interest: −3,793 VND bn" tabindex="0"></i><em>−3,793</em></span></li><li class="wf-col total" style="--from:0;--size:85.45"><span class="wf-label">Equity value</span><span class="wf-plot"><i class="wf-zero" style="--at:0"></i><i class="wf-bar" data-tip="Equity value: 152,101 VND bn" tabindex="0"></i><em>152,101</em></span></li></ol></div>
 
-<section class="band">
-<div class="wrap">
-<h2>Risks</h2>
-<div class="risks">
-<div><h3>Growth is recent</h3><p>Revenue grew 1.1% a year from 2021 to 2025, and net profit fell in 2022.</p></div>
-<div><h3>Milk powder costs</h3><p>VAS gross margin fell from 43.1% in 2021 to 39.9% in 2022. Powder prices rose in the second half of 2026.</p></div>
-<div><h3>Operating costs</h3><p>Selling and admin costs took 24.8% of revenue in 9M 2026, slightly above 2025.</p></div>
-<div><h3>What would change the view</h3><p>IFRS gross margin below 27% for two years, falling domestic sales, a dividend cut or heavy spending outside dairy.</p></div>
-</div>
-</div>
 </section>
+<section class="screen" id="sensitivity" aria-labelledby="sensitivity-h">
+<div class="screen-head"><h2 id="sensitivity-h">Every point on the grid is above the price</h2><p>Base-case value per share, VND thousand. The market price is 53.2.</p></div>
+<div class="stage"><table class="heat"><caption class="sr-only">Base-case value per share, VND thousand, by WACC and terminal growth</caption><thead><tr><th scope="col">WACC \ growth</th><th scope="col">1.5%</th><th scope="col">2.0%</th><th scope="col">2.5%</th><th scope="col">3.0%</th><th scope="col">3.5%</th></tr></thead><tbody><tr><th scope="row">9.0%</th><td class="dark" style="--shade:47%">75.0</td><td class="dark" style="--shade:57%">78.8</td><td class="dark" style="--shade:69%">83.1</td><td class="dark" style="--shade:82%">88.2</td><td class="dark" style="--shade:98%">94.2</td></tr><tr><th scope="row">9.5%</th><td class="" style="--shade:36%">70.7</td><td class="" style="--shade:45%">73.9</td><td class="dark" style="--shade:54%">77.6</td><td class="dark" style="--shade:66%">81.9</td><td class="dark" style="--shade:78%">86.8</td></tr><tr><th scope="row">10.0%</th><td class="" style="--shade:26%">66.8</td><td class="" style="--shade:33%">69.6</td><td class=" base" style="--shade:42%">72.8</td><td class="dark" style="--shade:51%">76.4</td><td class="dark" style="--shade:62%">80.6</td></tr><tr><th scope="row">10.5%</th><td class="" style="--shade:17%">63.3</td><td class="" style="--shade:23%">65.8</td><td class="" style="--shade:31%">68.6</td><td class="" style="--shade:39%">71.7</td><td class="dark" style="--shade:48%">75.3</td></tr><tr><th scope="row">11.0%</th><td class="" style="--shade:9%">60.3</td><td class="" style="--shade:14%">62.4</td><td class="" style="--shade:21%">64.8</td><td class="" style="--shade:28%">67.5</td><td class="" style="--shade:36%">70.6</td></tr></tbody></table></div>
 
-<section class="band blue">
-<div class="wrap two">
-<div class="limits">
-<h3 style="color:var(--ink)">Limitations</h3>
-<p>Personal research project built with AI assistance. Not investment advice.</p>
-<ul>
-<li>Forecasts after 2028 are my own estimates.</li>
-<li>The model combines a VND risk-free rate with a USD-based equity risk premium, an approximation.</li>
-<li>IFRS revenue (VND 54.2 trillion in 2025) is lower than VAS net revenue (VND 63.6 trillion); the forecast uses IFRS.</li>
-</ul>
-</div>
-<div class="limits">
-<h3 style="color:var(--ink)">Sources</h3>
-<ul>
-<li>Vinamilk Annual Report 2025, IFRS consolidated accounts audited by KPMG</li>
-<li>2026 quarterly results as reported by TCBS Research</li>
-<li>Broker reports from MBS, ACBS, Vietcap, BVSC, TCBS and eBroker, November 2026</li>
-<li>Share price from VNDirect; equity risk premium from Damodaran</li>
-</ul>
-</div>
-</div>
 </section>
-<footer class="wrap">Dai Chung Hy, finance portfolio</footer>
-
-<script>
-{
-const lo=45,hi=100,pct=v=>((v-lo)/(hi-lo)*100).toFixed(2)+'%';
-const rows=[
- {n:'DCF, bear to bull',a:51.2,b:87.3,m:72.8,main:1},
- {n:'Base case, WACC and growth ±1 point',a:60.3,b:94.2,m:72.8},
- {n:'Peer P/E, Vietnam to regional',a:55.6,b:69.7},
- {n:'Broker targets, Nov 2026',a:68.6,b:74.7}
-];
-const ff=document.getElementById('ff');
-ff.innerHTML=rows.map(r=>`<div class="ffrow"><span>${r.n}</span><div class="track"><span class="rng${r.main?' main':''}" style="left:${pct(r.a)};width:calc(${pct(r.b)} - ${pct(r.a)})"><b>${r.a.toFixed(1)} to ${r.b.toFixed(1)}</b></span>${r.m?`<span class="dot" style="left:${pct(r.m)}"></span>`:''}</div></div>`).join('')
-+`<div class="ffrow" style="position:absolute;inset:0;margin:0;pointer-events:none"><span></span><div style="position:relative"><span class="price" style="left:${pct(53.2)}"></span><span class="pricelab" style="left:${pct(53.2)}">Price 53.2</span></div></div>`;
-document.getElementById('ax').innerHTML=[45,60,75,90].map(v=>`<span>${v}</span>`).join('');
-const gl=-3,gh=4,gp=v=>(v-gl)/(gh-gl)*100;
-const g=[['Price implies',-2.2,'imp'],['Bear',2.0],['Base',2.5,'base'],['Bull',3.0],['Brokers',2.25,'',"2.0 to 2.5%"]];
-document.getElementById('gb').innerHTML=g.map(([n,v,c,t])=>{const z=gp(0),x=gp(v),l=Math.min(z,x),w=Math.abs(x-z);return `<div class="grow ${c||''}"><span>${n}</span><div class="gtrack"><span class="gzero" style="left:${z}%"></span><span class="gfill" style="left:${l}%;width:${w}%"></span></div><em>${t||(v>0?'':'−')+Math.abs(v).toFixed(1)+'%'}</em></div>`}).join('');
-const cs=[
- {n:'Bear',v:'51,190',up:'−4%',g:'12.0% in 2026, then 1.5%',m:'27.4%',t:'2.0%'},
- {n:'Base',v:'72,777',up:'+37%',g:'6.4% easing to 4.5%',m:'28.9%',t:'2.5%',b:1},
- {n:'Bull',v:'87,284',up:'+64%',g:'7.5% easing to 6.0%',m:'30.0%',t:'3.0%'}];
-document.getElementById('cs').innerHTML=cs.map(c=>`<div class="case${c.b?' base':''}"><h3>${c.n}</h3><div class="v">VND ${c.v}</div><dl>
-<div><dt class="k">vs VND 53,200</dt><dd>${c.up}</dd></div>
-<div><dt class="k">Revenue growth p.a.</dt><dd>${c.g}</dd></div>
-<div><dt class="k">Gross margin</dt><dd>${c.m}</dd></div>
-<div><dt class="k">Terminal growth</dt><dd>${c.t}</dd></div></dl></div>`).join('');
-const W=['9.0%','9.5%','10.0%','10.5%','11.0%'],G=['1.5%','2.0%','2.5%','3.0%','3.5%'];
-const S=[[75.0,78.8,83.1,88.2,94.2],[70.7,73.9,77.6,81.9,86.8],[66.8,69.6,72.8,76.4,80.6],[63.3,65.8,68.6,71.7,75.3],[60.3,62.4,64.8,67.5,70.6]];
-let h='<div class="h"></div>'+G.map(x=>`<div class="h">g ${x}</div>`).join('');
-S.forEach((r,i)=>{h+=`<div class="h">${W[i]}</div>`+r.map((v,j)=>{const a=((v-58)/38*0.75+0.12).toFixed(2);return `<div class="c${i==2&&j==2?' mid':''}" style="background:color-mix(in srgb,var(--acc) ${Math.round(a*100)}%,transparent);color:${a>0.5?'var(--bg)':'var(--ink)'}">${v.toFixed(1)}</div>`}).join('')});
-document.getElementById('sg').innerHTML=h;
-}
-</script>
+<section class="screen field" id="call" aria-labelledby="call-h">
+<div class="screen-head"><h2 id="call-h">What would change my view</h2></div>
+<div class="stage"><ul class="triggers"><li><strong>+37%</strong>to the base-case value of VND 72,800</li><li><strong>8%</strong>dividend yield, VND 4,350 a share for the year</li><li><strong>VND 18tn</strong>of cash and deposits above borrowings</li></ul>
+<ul class="timeline"><li><b>Margin</b><p>Gross margin below 27% on IFRS for two years</p></li><li><b>Vietnam sales</b><p>Domestic revenue falls</p></li><li><b>Dividend</b><p>The dividend is cut</p></li><li><b>Capital</b><p>Heavy spending outside dairy</p></li></ul></div>
+<footer class="end">
+<p class="end-links"><a class="solid" href="assets/projects/Vinamilk_valuation_report.pdf">Read the full report</a><a href="assets/projects/Vinamilk_3statement_DCF.xlsx">Get the Excel model</a><a href="case-vinamilk-dashboard.html">Next: Vinamilk plan and actual</a></p>
+<details><summary>Assumptions and sources</summary><ul><li>WACC 10.0%: risk-free rate 4.49% (10-year government bond, 25 December 2026), beta 0.75, equity risk premium 8.13% (Damodaran, January 2026), pre-tax cost of debt 4.6%.</li><li>A linked three-statement model for each scenario, 2026E to 2031E, on the IFRS basis. Free cash flow to the firm for 2027E to 2031E is discounted to 31 December 2026.</li><li>2026E adds a fourth quarter grown at the third-quarter rate. 2027E and 2028E use the middle of six broker forecasts; later years are my own estimates.</li><li>IFRS revenue (VND 54.2tn in 2025) is lower than net revenue on Vietnamese standards (VND 63.6tn). The risk-free rate is in VND and the risk premium is built in US dollars, which is an approximation.</li></ul><p>Sources: Vinamilk Annual Report 2025 with IFRS accounts audited by KPMG; 2026 quarterly results as reported by TCBS Research; broker reports from MBS, ACBS, Vietcap, BVSC, TCBS and eBroker; share price from VNDirect. Not affiliated with or endorsed by Vinamilk.</p><p>Personal project built with AI assistance, using public information only and without access to management. Not investment advice.</p></details>
+</footer>
+</section>
+</main>
+<nav class="steps" aria-label="Sections"><a href="#question" aria-current="true"><span>Overview</span></a><a href="#results"><span>Results</span></a><a href="#implied"><span>Reverse DCF</span></a><a href="#scenarios"><span>Scenarios</span></a><a href="#bridge"><span>Equity bridge</span></a><a href="#sensitivity"><span>Sensitivity</span></a><a href="#call"><span>My view</span></a></nav>
 </body>
 </html>

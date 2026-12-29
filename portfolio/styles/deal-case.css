@@ -7,6 +7,8 @@
 html.deal-root{scroll-snap-type:y proximity;scroll-behavior:smooth}
 body.deal{margin:0;background:#fff;color:#000;font:400 16px/1.45 Archivo,"Segoe UI",Arial,sans-serif;--a:#2446c7;--b:#e2552d;--field:#1f3fb5;--quiet:#60646c;--rule:#e6e7ea;--top:64px;--bottom:64px}
 body.deal-kv{--a:#00805a;--b:#d9661c;--field:#006b4b}
+body.deal-vnm{--a:#6d2f77;--b:#d9661c;--field:#4a1c55}
+.deal-vnm .screen.field{--quiet:#ead6ee}
 h1,h2,h3,p,figure,ol,ul,dl{margin:0;padding:0}
 a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
@@ -362,3 +364,50 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 }
 .wf-col.total.down .wf-bar{background:var(--b)}
 @media(min-width:861px){.ladder .range-row{grid-template-columns:230px minmax(0,1fr);padding-block:clamp(2px,1.2vh,12px)}}
+
+/* Valuation range: one bar per method, one price mark. */
+.field-chart{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,5vh,54px);padding-top:8px}
+.ff-row{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;align-items:center}
+.ff-row h3{font-size:18px;line-height:1.25}.ff-row h3 small{display:block;font-size:13px;font-weight:400;color:var(--quiet)}
+.ff-track{position:relative;height:clamp(24px,4.4vh,40px)}
+.ff-track i{position:absolute;top:0;bottom:0;background:#fff}
+.ff-track b{position:absolute;top:-5px;bottom:-5px;width:5px;margin-left:-2px;background:#000}
+.ff-track s{position:absolute;top:-12px;bottom:-12px;border-left:3px dashed #ffc53d}
+.ff-track em{position:absolute;top:50%;transform:translateY(-50%);font-style:normal;font-weight:750;font-size:clamp(15px,1.7vw,22px);white-space:nowrap}
+.ff-track em.hi{margin-left:10px}.ff-track em.lo{margin-left:-10px;transform:translate(-100%,-50%);z-index:1;text-shadow:0 0 6px var(--field),0 0 6px var(--field)}
+.field-chart .legend{margin-left:284px}
+.legend i.k-price{width:3px;height:16px;background:#ffc53d}.legend i.k-base{width:5px;height:16px;background:#000}
+
+/* Sensitivity grid: one hue, darker means worth more. */
+.heat{width:100%;max-width:980px;margin:0 auto;height:min(100%,420px);border-collapse:separate;border-spacing:3px;table-layout:fixed;text-align:center;font-variant-numeric:tabular-nums}
+.heat th{font-size:14px;font-weight:600;color:var(--quiet)}
+.heat td{font-weight:700;font-size:clamp(15px,2vw,24px);background:color-mix(in srgb,var(--a) var(--shade),#f4eef5)}
+.heat td.dark{color:#fff}.heat td.base{outline:4px solid #000;outline-offset:-4px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Single and paired columns for ratios and plans. */
+.ratio .cols{gap:clamp(8px,2.4vw,36px)}
+.conversion .up i{background:var(--a)}.conversion .profit i{background:#000}.conversion .down i{background:var(--b)}
+.ratio .profit i{background:#b9bfc4}
+.conversion.ratio .cols-bar em{font-size:clamp(13px,1.8vw,26px)}
+.cash.plan .none i,.plan .k-none{background:#ffffff70}
+.cash.plan .cols{gap:clamp(20px,6vw,96px)}
+.cash.plan .cols-bar em{font-size:clamp(14px,1.8vw,26px);line-height:30px}
+.wf-col.down .wf-bar{background:var(--b)}
+
+@media(max-width:860px){
+  .top .cases{gap:0;min-width:0}
+  .cases a{padding:5px 7px;font-size:12px;white-space:nowrap}
+  .field-chart{flex:none;gap:26px;padding:0 0 4px}
+  .ff-row{grid-template-columns:1fr;gap:10px}
+  .ff-track{margin:0 44px;height:28px}
+  .field-chart .legend{margin-left:0}
+  .heat{height:340px;border-spacing:2px}.heat th{font-size:12px}.heat td{font-size:13px}
+  .cash.plan .cols-bar em,.cash.plan .cols-group:nth-child(n) .cols-bar em{display:block;font-size:12px}
+  .cash.plan .cols-group strong{font-size:13px}
+  .cash.plan .cols{gap:14px}
+  .ratio .cols{gap:4px}.conversion.ratio .cols-bar em{font-size:11px}.ratio .cols-group strong{font-size:11px}
+  .implied .cols{gap:10px}.implied .cols-group strong{font-size:12px}
+}
+.ff-track em.lo{background:var(--field);text-shadow:none;padding:0 4px;margin-left:-6px}
+.deal-vnm .raise em{background:#fff;padding:2px 8px;border-radius:4px}
