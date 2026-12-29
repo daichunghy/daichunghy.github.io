@@ -81,7 +81,7 @@ html,body{background-color:#fff!important;background-image:none!important}
 /* Small multiples */
 .pv-sm{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .pv-sm .fig.wide{grid-column:1/-1}
-.pv-sm .fig.wide svg{max-width:820px}
+.pv-sm .fig.wide svg{max-width:1000px}
 .pv-sm .fig{display:flex;flex-direction:column}
 .pv-sm .fig h3{font-size:17px;margin:0 0 4px;line-height:1.25}
 .pv-sm .fig h3 a{text-decoration:none}
