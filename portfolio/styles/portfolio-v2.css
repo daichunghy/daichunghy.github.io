@@ -40,7 +40,7 @@ html,body{background-color:#fff!important;background-image:none!important}
 .sc p{margin:0;font-size:15px;line-height:1.45;color:var(--pv-muted)}
 .sc-go{margin-top:auto;font-size:15px;font-weight:700;color:var(--pv-acc)}
 .sc-bars{display:grid;gap:6px;margin-top:4px}
-.sc-bar{display:grid;grid-template-columns:5.5em minmax(0,1fr) 5em;gap:8px;align-items:center;font-size:13.5px;color:var(--pv-muted)}
+.sc-bar{display:grid;grid-template-columns:3.6em minmax(0,1fr) 6.6em;gap:8px;align-items:center;font-size:13.5px;color:var(--pv-muted)}
 .sc-bar i{display:block;height:12px;border-radius:0 4px 4px 0;background:var(--pv-bar);min-width:4px}
 .sc-bar.on i{background:var(--pv-acc)}
 .sc-bar b{color:var(--pv-ink);font-weight:700}
@@ -79,7 +79,9 @@ html,body{background-color:#fff!important;background-image:none!important}
 .mx figcaption{font-size:12.5px;margin:6px 0 0;color:var(--pv-muted)}
 
 /* Small multiples */
-.pv-sm{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.pv-sm{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pv-sm .fig.wide{grid-column:1/-1}
+.pv-sm .fig.wide svg{max-width:820px}
 .pv-sm .fig{display:flex;flex-direction:column}
 .pv-sm .fig h3{font-size:17px;margin:0 0 4px;line-height:1.25}
 .pv-sm .fig h3 a{text-decoration:none}
@@ -102,7 +104,6 @@ html,body{background-color:#fff!important;background-image:none!important}
 .study-thumb text{font-family:var(--pv-font);font-size:11px;fill:var(--pv-ink)}
 .study-thumb text.m{fill:var(--pv-muted);font-size:10px}
 
-@media(max-width:1100px){.pv-sm{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.pv-fin,.pv-stats,.pv-stats.two,.rn,.pv-sm{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1180px){.study-row svg.study-thumb{width:130px;height:105px}}
 @media(max-width:760px){.study-row svg.study-thumb{width:88px;height:88px}.pv-table .hide-s{display:none}}
