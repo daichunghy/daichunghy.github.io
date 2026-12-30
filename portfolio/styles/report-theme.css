@@ -1,0 +1,104 @@
+/* Home and projects pages in the same language as the finance reports. */
+@font-face{font-family:Archivo;font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(../assets/fonts/archivo-vietnamese-wdth-normal.woff2) format('woff2');unicode-range:U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+308-309,U+323,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:Archivo;font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(../assets/fonts/archivo-latin-ext-wdth-normal.woff2) format('woff2');unicode-range:U+100-101,U+104-10F,U+112-127,U+12A-130,U+132-151,U+154-167,U+16A-17F,U+1C4-1DC,U+1FA-21B,U+1E00-1E9F,U+20A0-20AA,U+20AC-20C0}
+@font-face{font-family:Archivo;font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(../assets/fonts/archivo-latin-wdth-normal.woff2) format('woff2');unicode-range:U+0-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+2000-206F,U+2122,U+2190-2199,U+2212}
+
+:root{--font:Archivo,"Segoe UI",Arial,sans-serif;--paper:#fff;--ink:#07080a;--muted:#5d626c;--line:#e6e7ea}
+body,body.home-v2{background:#fff;color:var(--ink);font-family:var(--font)}
+.pv{--pv-font:var(--font);--pv-ink:#07080a}
+body h1,body h2,body h3,body .pv h2,body .pv h3{font-family:var(--font);font-stretch:112%;font-weight:750;letter-spacing:-.028em;text-wrap:balance}
+.home-v2 h2,.library-intro h1{font-size:clamp(38px,5.2vw,72px);line-height:1.02}
+
+/* Hero */
+.home-v2 .name-line{font-size:clamp(16px,1.5vw,22px);letter-spacing:.02em;margin-bottom:14px;font-stretch:112%}
+.home-v2 #intro-title{font-size:clamp(56px,7.4vw,112px);line-height:.94;letter-spacing:-.045em}
+.home-v2 #intro-title .accent{color:var(--ink);display:block}
+.home-v2 .intro-section{min-height:min(100svh,900px)}
+.home-v2 .intro-lede{color:var(--ink);font-size:21px;max-width:30em}
+.home-v2 .intro-skills>div{border-top:1px solid var(--line);padding-top:10px}
+.home-v2 .intro-actions{flex-wrap:wrap;gap:12px 28px}
+.home-v2 .intro-section .intro-actions .text-link:first-child{background:var(--ink);color:#fff;padding:12px 22px;border-radius:40px}
+
+/* Finance report panels, one brand each */
+.reports{padding:clamp(56px,7vw,110px) 0 0}
+.reports>h2{margin:0 0 clamp(24px,3vw,40px)}
+.report-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.report{--bg:#003068;--fg:#fff;--hi:#d6b478;background:var(--bg);color:var(--fg);border-radius:22px;padding:clamp(22px,2.8vw,40px);display:flex;flex-direction:column;gap:18px;min-width:0}
+.report.r-kv{--bg:#0067e0;--hi:#5be92a}
+.report.r-vnm{--bg:#0213b0;--fg:#fffff1;--hi:#7fd0ff}
+.report.r-vnm.light{--bg:#fffff1;--fg:#0213b0;--hi:#0213b0;box-shadow:inset 0 0 0 1px #d9dbe6}
+.report p,.report figure,.report ul,.report h3{margin:0;padding:0;max-width:none;color:var(--fg)}
+.report-co b{font-weight:800;font-stretch:118%;font-size:20px;margin-right:10px}
+.report-co span{font-size:14px;opacity:.78}
+.report h3{font-size:clamp(26px,2.9vw,42px);line-height:1.06;min-height:2.12em}
+.report h3 a{color:inherit}
+.report figure{flex:1;display:flex;flex-direction:column;gap:14px;min-height:190px}
+.report figcaption{font-size:13px;opacity:.82}
+.mini{flex:1;min-height:150px}
+.mini em,.mini b{font-style:normal}
+.mini-cash{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;position:relative;margin-block:20px}
+.mini-cash::after{content:"";position:absolute;left:0;right:0;top:30%;border-top:1px solid currentColor;opacity:.45}
+.mini-cash span{position:relative}
+.mini-cash span::before{content:"";position:absolute;left:0;right:0;bottom:70%;height:calc(var(--size)*100%);background:var(--hi)}
+.mini-cash span.neg::before{bottom:auto;top:30%}
+.mini-cash em{position:absolute;font-weight:750;font-size:14px;white-space:nowrap}
+.mini-cash span:first-child em{left:0;bottom:calc(70% + var(--size)*100% + 4px)}
+.mini-cash span.neg:last-child em{right:0;top:calc(30% + var(--size)*100% + 4px)}
+.mini-bars{display:flex;flex-direction:column;justify-content:center;gap:12px}
+.mini-row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 5.6em;gap:12px;align-items:center;font-size:14px}
+.mini-row b{font-weight:600}
+.mini-row span{position:relative;height:22px}
+.mini-row i{position:absolute;top:0;bottom:0;background:var(--fg);opacity:.92}
+.mini-row.key i{background:var(--hi);opacity:1}
+.mini-row em{font-weight:750;font-size:18px;text-align:right}
+.mini-plan{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,3vw,40px)}
+.mini-plan>div{display:flex;flex-direction:column;gap:8px;text-align:center;min-height:0}
+.mini-plan span{flex:1;display:flex;align-items:flex-end;gap:2px;min-height:130px;padding-top:24px}
+.mini-plan i{flex:1;background:var(--fg);position:relative}
+.mini-plan i.plan{opacity:.3}
+.mini-plan i em{position:absolute;left:0;right:0;bottom:calc(100% + 4px);font-weight:750;font-size:14px}
+.mini-plan b{font-size:13px}
+.report-skills{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;opacity:.85}
+.report-links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;font-size:14px;font-weight:700}
+.report-links a{color:inherit;text-decoration:underline;text-underline-offset:4px}
+.report-links a.solid{background:var(--fg);color:var(--bg);padding:11px 20px;border-radius:40px;text-decoration:none}
+.report a:focus-visible{outline:3px solid var(--hi);outline-offset:3px}
+.report-foot{font-size:13px;color:var(--muted);margin-top:14px}
+
+/* Experience: one figure, then the work behind it */
+.home-v2 .work-section{min-height:0;padding:clamp(72px,9vw,140px) 0 0}
+.home-v2 .work-section>h2{margin-bottom:clamp(24px,3vw,44px)}
+.home-v2 .work-entry{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);border-top:3px solid var(--ink);padding-top:24px}
+.home-v2 .work-entry+.work-entry{margin-top:56px}
+.work-figure{margin:0}
+.work-figure strong{display:block;font-size:clamp(56px,8vw,128px);font-stretch:112%;font-weight:750;line-height:.95;letter-spacing:-.045em;white-space:nowrap}
+.work-figure span{display:block;margin-top:12px;color:var(--muted);font-size:16px;max-width:18em}
+.home-v2 .work-contributions{max-width:40em;color:var(--ink);font-size:17px}
+
+/* The rest of the home page */
+.home-v2 .research-section,.home-v2 .background-section{border-top:3px solid var(--ink);margin-top:clamp(72px,9vw,140px);padding-top:32px;padding-bottom:0}
+.home-v2 .research-section h2,.home-v2 .background-section h2{font-size:clamp(34px,3.6vw,52px)}
+.home-v2 .study-row{border-bottom:1px solid var(--line);padding-bottom:24px}
+.home-v2 .study-copy h3{font-size:clamp(24px,2.4vw,34px)}
+.home-v2 .contact-section{margin-top:72px}
+.home-v2 .contact-email{font-stretch:106%;font-weight:750;font-size:clamp(20px,2.8vw,40px);letter-spacing:-.03em}
+.home-v2 .work-entry .intro-actions .text-link:first-child{color:var(--ink)}
+
+/* Projects page */
+.library-intro h1{max-width:16em}
+.pv .reports{width:100%;padding-top:clamp(32px,4vw,56px)}
+.pv .pv-card,.pv .fig{border-radius:18px}
+#main-content>.pv-section>h2,.pv .pv-section>h2{font-size:clamp(30px,3.6vw,48px)}
+
+@media(max-width:980px){
+  .report-grid{grid-template-columns:minmax(0,1fr)}
+  .report h3{min-height:0}
+}
+@media(max-width:760px){
+  .home-v2 .intro-section{min-height:0}
+  .home-v2 .work-entry{grid-template-columns:minmax(0,1fr);gap:16px}
+  .report{border-radius:18px}
+  .mini-row{grid-template-columns:6.4em minmax(0,1fr) 4.8em;gap:8px;font-size:13px}
+  .mini-row em{font-size:15px}
+  .mini-cash{gap:2px}
+}

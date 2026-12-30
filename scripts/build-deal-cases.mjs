@@ -320,8 +320,56 @@ ${conditions([['Revenue', 'Likely to keep growing. Track domestic sales each qua
   });
 }
 
+/* ---------- Report panels on the home and projects pages ---------- */
+const mini = {
+  cash: () => `<div class="mini mini-cash" role="img" aria-label="Month-end cash falls from VND 1,704bn in January to minus VND 6,185bn in December 2027.">${NO_SHARES.map((v, i) => `<span class="${v < 0 ? 'neg' : ''}" style="--size:${pct(Math.abs(v) / 8000)}">${i === 0 || i === 11 ? `<em>${v < 0 ? '−' : ''}${n(Math.abs(v))}</em>` : ''}</span>`).join('')}</div>`,
+  bars: (label, rows, max) => `<div class="mini mini-bars" role="img" aria-label="${label}">${rows.map(([name, lo, hi, text, cls = '']) => `<div class="mini-row ${cls}"><b>${name}</b><span><i style="left:${pct(lo / max * 100)}%;width:${pct((hi - lo) / max * 100)}%"></i></span><em>${text}</em></div>`).join('')}</div>`,
+  plan: () => `<div class="mini mini-plan" role="img" aria-label="Net revenue was above plan in each of the first three quarters of 2026.">${[['Q1', 13510, 16149], ['Q2', 17469, 18847], ['Q3', 17707, 18465]].map(([q, plan, actual]) => `<div><span><i class="plan" style="height:${pct(plan / 190)}%"></i><i style="height:${pct(actual / 190)}%"><em>${n(actual)}</em></i></span><b>${q}</b></div>`).join('')}</div>`
+};
+
+function reportPanels() {
+  const items = [
+    {cls: 'r-pnj', brand: 'PNJ', meta: 'HOSE: PNJ', page: 'case-pnj', headline: 'Do not fund the PNJ placement before the 2026 audit',
+      caption: 'Month-end cash in 2027 without new shares, VND bn', chart: mini.cash(),
+      skills: ['Three-statement model', 'Scenario analysis', 'Monthly cash forecast', 'Credit memo'],
+      links: [['assets/theses/PNJ_Credit_Note.pdf', 'Read the credit note ↗'], ['assets/projects/PNJ_3statement_scenario_model.xlsx', 'Get the Excel model ↓']]},
+    {cls: 'r-kv', brand: 'KiotViet', meta: 'Private company', page: 'case-kiotviet', headline: 'No KiotViet deal at today’s price expectations',
+      caption: 'Pre-money value, US$ m', chart: mini.bars('The pre-money ceiling is US$45m against US$200 to 300m suggested in 2023.', [['Ceiling', 0, 45, '45', 'key'], ['Suggested in 2023', 200, 300, '200–300']], 340),
+      skills: ['Revenue estimate', 'Competitor pricing', 'Valuation range', 'Investment memo'],
+      links: [['assets/theses/KiotViet_Growth_Brief.pdf', 'Read the memo ↗']]},
+    {cls: 'r-vnm', brand: 'Vinamilk', meta: 'HOSE: VNM', page: 'case-vinamilk-valuation', headline: 'The share price assumes Vinamilk will shrink',
+      caption: 'Value per share against the price, VND thousand', chart: mini.bars('Share price VND 53.2 thousand against values of 51.2 in the bear case, 72.8 in the base case and 87.3 in the bull case.', [['Share price', 0, 53.2, '53.2', 'key'], ['Bear', 0, 51.2, '51.2'], ['Base', 0, 72.8, '72.8'], ['Bull', 0, 87.3, '87.3']], 100),
+      skills: ['Three-statement model', 'DCF and WACC', 'Peer multiples', 'Sensitivity analysis'],
+      links: [['assets/projects/Vinamilk_valuation_report.pdf', 'Read the report ↗'], ['assets/projects/Vinamilk_3statement_DCF.xlsx', 'Get the Excel model ↓']]},
+    {cls: 'r-vnm light', brand: 'Vinamilk', meta: 'HOSE: VNM', page: 'case-vinamilk-dashboard', headline: 'Vinamilk is ahead of plan after nine months',
+      caption: 'Net revenue in 2026 against plan, VND bn', chart: mini.plan(),
+      skills: ['Budget vs actual', 'Profit bridge', 'Cost ratio analysis', 'Excel dashboard'],
+      links: [['assets/projects/Budget_vs_Actual_dashboard.xlsx', 'Get the dashboard ↓']]}
+  ];
+  return `<section id="finance-projects" class="reports page-width" aria-labelledby="fp-title">
+<h2 id="fp-title">Finance projects</h2>
+<div class="report-grid">
+${items.map((r) => `<article class="report ${r.cls}">
+<p class="report-co"><b>${r.brand}</b> <span>${r.meta}</span></p>
+<h3><a href="${r.page}.html">${r.headline}</a></h3>
+<figure><figcaption>${r.caption}</figcaption>${r.chart}</figure>
+<ul class="report-skills" aria-label="Skills used">${r.skills.map((t) => `<li>${t}</li>`).join('')}</ul>
+<p class="report-links"><a class="solid" href="${r.page}.html">See the charts ↗</a>${r.links.map(([href, text]) => `<a href="${href}">${text}</a>`).join('')}</p>
+</article>`).join('\n')}
+</div>
+<p class="report-foot">Personal projects built with AI assistance. Not investment advice.</p>
+</section>`;
+}
+
 const reports = [['case-pnj', pnj], ['case-kiotviet', kiotviet], ['case-vinamilk-valuation', vinamilkValuation], ['case-vinamilk-dashboard', vinamilkDashboard]];
 for (const [name, build] of reports) {
   await fs.writeFile(path.join(root, 'portfolio', `${name}.html`), build());
+}
+for (const name of ['index', 'projects']) {
+  const file = path.join(root, 'portfolio', `${name}.html`);
+  const html = await fs.readFile(file, 'utf8');
+  const marked = /<!-- reports:start -->[\s\S]*?<!-- reports:end -->/;
+  if (!marked.test(html)) throw new Error(`${name}.html has no report panel markers`);
+  await fs.writeFile(file, html.replace(marked, () => `<!-- reports:start -->${reportPanels()}<!-- reports:end -->`));
 }
 console.log(`Built ${reports.length} finance reports.`);
