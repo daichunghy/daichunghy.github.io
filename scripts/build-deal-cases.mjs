@@ -24,7 +24,7 @@ function page({file, theme, title, description, top, primary, model, screens, as
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<meta name="theme-color" content="${{pnj: '#1f3fb5', kv: '#006b4b', vnm: '#4a1c55'}[theme]}"/>
+<meta name="theme-color" content="${{pnj: '#003068', kv: '#0067e0', vnm: '#0213b0'}[theme]}"/>
 <title>${title} | Dai Chung Hy</title>
 <meta name="description" content="${description}"/>
 <meta property="og:type" content="article"/>
@@ -37,7 +37,7 @@ function page({file, theme, title, description, top, primary, model, screens, as
 <meta property="og:locale" content="en_US"/>
 <link rel="canonical" href="${url}"/>
 <link rel="icon" href="assets/favicon.svg"/>
-<link rel="stylesheet" href="styles/deal-case.css?v=deal6"/>
+<link rel="stylesheet" href="styles/deal-case.css?v=deal7"/>
 <script type="module" src="js/deal-case.js?v=deal2"></script>
 </head>
 <body class="deal deal-${theme}">
