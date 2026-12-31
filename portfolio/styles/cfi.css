@@ -1,0 +1,30 @@
+.cfi {margin-top:42px;border-top:1px solid var(--sand);padding-top:28px}
+.cfi h2 {font-size:29px;letter-spacing:-.02em;margin-bottom:24px}
+.cfi-layout {display:grid;grid-template-columns: 42% 1fr;gap:5%;align-items:center}
+.cfi-feature {background:var(--sand);padding:clamp(20px,3vw,34px);color:var(--muted);font-size:14px}
+.cfi .cfi-label {font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red);line-height:1.5}
+.cfi-feature h3 {font-size:clamp(24px,2.4vw,32px);letter-spacing:-.03em;line-height:1.1;margin:12px 0 8px;color:var(--ink);max-width:17ch}
+.cfi a:last-child {color:var(--red);font-weight:600;font-size:14px;white-space:nowrap}
+.cfi a:hover {text-decoration:underline;text-underline-offset:4px}
+.cfi-feature .cfi-preview {display:block;position:relative;margin:22px 0 16px;box-shadow:0 6px 18px #3522091a}
+.cfi-feature img {width:100%;height:auto}
+.cfi-feature .cfi-preview span {position:absolute;top:0;right:0;background:var(--ink);color:white;padding:6px 12px;font-size:13px}
+.cfi-feature .cfi-preview:hover span {background:var(--red)}
+.cfi-list ul {list-style:none;padding:0;margin:12px 0 0}
+.cfi-list ul+h3 {margin-top:36px}
+.cfi-list li {display:flex;align-items:center;gap:14px;border-bottom:1px solid #24272c26}
+.cfi-list li>a:first-child {display:flex;gap:16px;flex:1;align-items:baseline;font-weight:600;line-height:1.35;padding:18px 0}
+.cfi-list span {font:12px monospace;color:var(--muted)}
+.cfi dialog {border:0;background:var(--paper);color:var(--ink);width:min(94vw,1000px);padding:14px 20px;margin:auto}
+.cfi dialog::backdrop {background:#17191ecc}
+.cfi form {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cfi button {background:none;color:inherit;font-size:26px;width:44px;height:44px}
+.cfi dialog img {margin:10px auto;max-height:72dvh;object-fit:contain}
+html:has(.cfi dialog[open]) {overflow:hidden}
+@media(max-width:800px){
+  .cfi-layout {grid-template-columns:1fr;gap:30px}
+  .cfi-list li>a:first-child {gap:9px;font-size:16px}
+  .cfi-list li {gap:8px}
+  .cfi-list a:last-child {padding:13px 0}
+  .cfi dialog {padding:10px}
+}
