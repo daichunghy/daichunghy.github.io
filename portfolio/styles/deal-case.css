@@ -419,3 +419,91 @@ body.deal-vnm{--quiet:#424c9e;--rule:#d9dbe6}
 .deal-vnm .wf-col.down .wf-bar{background:#a9afe6}
 .deal-vnm .conversion .profit i,.deal-vnm .k-profit{background:#c3c7ee}
 .deal-vnm .conversion .ocf i,.deal-vnm .k-ocf{background:var(--a)}
+
+/* Continuous reading with room for the fixed navigation. */
+html.deal-root{scroll-snap-type:none;scroll-padding-block:var(--nav-height,64px) 64px}
+.deal main{padding-block:var(--top) var(--bottom)}
+.screen{height:auto;min-height:0;padding-block:32px;padding-inline:max(4vw,(100% - 1180px)/2);gap:22px}
+.screen-head h1{font-size:clamp(29px,3.6vw,49px)}
+.screen-head h2{font-size:clamp(23px,2.45vw,34px);max-width:32em}
+.screen-head p{margin-top:9px;max-width:60ch;line-height:1.5}
+.stage{flex:none;padding:0;min-width:0}
+.screen:nth-child(odd):not(.field){background:color-mix(in srgb,var(--a) 4%,var(--paper))}
+.cash,.conversion,.big-cols,.growth,.wf,.nline,.heat{flex:none;height:274px;min-height:0}
+.cols{min-height:0}
+.nline-track{min-height:0}
+.band em{margin-top:30px;font-size:17px}
+.ceiling em{font-size:26px}
+.hbars,.ranges,.exit,.field-chart{gap:18px}
+.hbar-track,.range-track,.exit-bar,.ff-track{height:27px}
+.ladder .range-row{padding-block:3px}
+.hbar em,.exit-row p strong,.conversion .cols-bar em,.cash.plan .cols-bar em{font-size:18px}
+.big-plot em,.triggers strong{font-size:30px}
+.triggers{margin-bottom:18px}
+.timeline p,.triggers li{font-size:15px}
+.end details[open]{max-height:none;overflow:visible}
+.end{padding-top:0}
+.steps a{transition:color .18s,border-color .18s}
+.steps a:hover,.cases a:not([aria-current]):hover{color:var(--a);border-color:var(--a)}
+.top,.steps{box-shadow:0 0 16px #001b4710}
+[data-tip]:is(.cols-bar,.wf-plot,.hbar-track,.ff-track,.range-track,.exit-bar):is(:hover,:focus-visible),.heat td:hover{filter:brightness(.88)}
+@media(min-width:1100px){
+ .screen:not(#call):not(:has(.wf)){display:grid;grid-template-columns:minmax(0,30fr) minmax(0,70fr);gap:5%;align-items:center;padding-block:42px}
+ .screen-head br{display:none}
+ .screen-head h1{font-size:clamp(32px,3vw,43px)}
+ .screen-head h2{font-size:clamp(25px,2.2vw,32px)}
+ .cash:not(.plan) .cols{gap:7px}
+ .cash:not(.plan) .cols-bar em{font-size:11px}
+ .hbar,.ladder .range-row,.ff-row{grid-template-columns:190px minmax(0,1fr);gap:14px}
+ .field-chart .legend{margin-left:204px}
+ .ff-track em{font-size:16px}
+ .exit-row{grid-template-columns:94px minmax(0,1fr) 182px;gap:12px}
+ .conversion .cols,.cash.plan .cols{gap:24px}
+}
+@media(max-width:860px){
+ html.deal-root{--nav-height:56px}
+ .screen{padding:26px 16px;gap:18px}
+ .screen-head br{display:none}
+ .screen-head p{font-size:14px}
+ .wf{height:auto}.wf-col{margin-bottom:9px}.wf-plot{height:21px}
+ .wf-plot em{bottom:0}
+ .cash,.conversion,.growth,.heat{height:246px}
+ .big-cols{height:278px}
+ .big-plot em,.ceiling em{font-size:21px}
+ .band em{font-size:13px;margin-top:42px}
+ .nline{height:248px}
+ .nline .pt em{font-size:12px}
+ .nline .pt.hi em{bottom:65px}
+ .field-chart{gap:23px}
+ .top .cases a{padding-inline:5px}
+ .steps{gap:0;overflow-x:auto;scrollbar-width:none}
+ .steps a,.steps a[aria-current]{flex:none;padding:9px 12px;font-size:12px}
+ .steps a span{display:block}
+ .cash.plan .cols-bar em,.conversion .cols-bar em{font-size:12px}
+ .conversion .cols{gap:12px}
+}
+@media(max-width:370px){.top{gap:3px;padding-inline:4px}.top .cases a{font-size:11px;padding-inline:4px}}
+@media(prefers-reduced-motion:no-preference){
+ .seen .stage{animation:enter-chart .45s ease-out}
+ @keyframes enter-chart{from{opacity:.45;translate:0 9px}}
+ .seen :is(.cols-bar i,.hbar-track i,.ff-track i){animation:ink-in .55s ease-out}
+ @keyframes ink-in{from{opacity:.2;clip-path:inset(0 100% 0 0)}}
+ .end-links a,.pdf,.back{transition:translate .2s}
+ .end-links a:hover,.pdf:hover,.back:hover{translate:0 -2px}
+}
+@media(prefers-reduced-motion:reduce){html.deal-root{scroll-behavior:auto}.steps a{transition:none}}
+@media(min-width:861px){
+ .big-cols{gap:20px;grid-template-columns:repeat(3,minmax(0,1fr));--foot:72px}
+ .big-col small{height:40px;white-space:normal}
+ .ff-track{margin-inline:14px}
+}
+@media(min-width:1100px) and (max-width:1290px){
+ .cash:not(.plan) .cols-bar em{display:none}
+ .cash:not(.plan) .cols-group:is(:nth-child(3),:last-child) em{display:block}
+}
+@media(max-width:400px){
+ .band{top:28%}
+ .nline .pt.lo:not(.first) em{transform:translateX(-72%)}
+ .band em{font-size:12px}
+ .big-plot em{font-size:18px}
+}

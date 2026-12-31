@@ -37,8 +37,8 @@ function page({file, theme, title, description, top, primary, model, screens, as
 <meta property="og:locale" content="en_US"/>
 <link rel="canonical" href="${url}"/>
 <link rel="icon" href="assets/favicon.svg"/>
-<link rel="stylesheet" href="styles/deal-case.css?v=deal7"/>
-<script type="module" src="js/deal-case.js?v=deal2"></script>
+<link rel="stylesheet" href="styles/deal-case.css?v=deal8"/>
+<script type="module" src="js/deal-case.js?v=deal3"></script>
 </head>
 <body class="deal deal-${theme}">
 <header class="top">
@@ -52,7 +52,7 @@ ${screens.map((s, i) => `<section class="screen${s.field ? ' field' : ''}" id="$
 <div class="stage">${s.body}</div>
 ${i === screens.length - 1 ? `<footer class="end">
 <p class="end-links"><a class="solid" href="${primary[0]}">${primary[1]}</a>${model ? `<a href="${model}">Get the Excel model</a>` : ''}<a href="${next[0]}">${next[1]}</a></p>
-<details><summary>Assumptions and sources</summary><ul>${assumptions.map((t) => `<li>${t}</li>`).join('')}</ul><p>${sources}</p><p>Personal project built with AI assistance, using public information only and without access to management. Not investment advice.</p></details>
+<details><summary>Assumptions and sources</summary><ul>${assumptions.map((t) => `<li>${t}</li>`).join('')}</ul><p>${sources}</p><p>I used public information and did not interview management. Not investment advice.</p></details>
 </footer>` : ''}
 </section>`).join('\n')}
 </main>
@@ -133,8 +133,8 @@ function pnj() {
     title: 'Do not fund the PNJ placement before the 2026 audit',
     description: 'PNJ’s VND 8,000bn private placement in charts: monthly cash, cash conversion, funding requirement, equity, issue price and conditions.',
     screens: [
-      {id: 'question', step: 'Overview', field: true, title: 'Do not fund the PNJ placement<br>before the 2026 audit', unit: 'Month-end cash in 2027, base case, VND bn. The cash runs out in March.', body: cashPath()},
-      {id: 'cash', step: 'Cash flow', title: 'Weak cash conversion', unit: 'Net profit against operating cash flow, audited, VND bn', body: conversionChart()},
+      {id: 'question', step: 'Overview', field: true, title: 'Do not fund the PNJ placement before the 2026 audit', unit: 'Month-end cash in 2027, base case, VND bn. The cash runs out in March.', body: cashPath()},
+      {id: 'cash', step: 'Cash flow', title: 'PNJ generated just VND 19bn in operating cash in 2025', unit: 'Net profit against operating cash flow, audited, VND bn', body: conversionChart()},
       {id: 'gap', step: 'Funding', title: 'Cash needed against the placement', unit: 'Funding required before new capital, to end-2027, VND bn. Without a VND 1,500bn stock sale, the base case needs about 9,200.', body: scenarioBars()},
       {id: 'equity', step: 'Equity', title: 'Equity falls 59% in the base case', unit: 'Shareholders’ equity, VND bn', body: waterfall([['FY2025A', 13275, 'total'], ['Downside 2026E', -3000, 'total'], ['Base 2026E', 5489, 'total'], ['Upside 2026E', 9694, 'total']], {min: -3800, max: 14500})},
       {id: 'price', step: 'Issue price', title: 'The shares cannot be priced today', unit: 'VND per share. At 14,545 the base case returns about 16% a year against a 25% target.', body: bars([
@@ -144,7 +144,7 @@ function pnj() {
         ['Market price, 25 December', 12050, '12,050', 'muted'],
         ['Price for a 25% return', 5100, '5,100', 'key']
       ], 31000)},
-      {id: 'call', step: 'Conditions', field: true, title: 'What would change the answer', body: conditions([
+      {id: 'call', step: 'Conditions', field: true, title: 'Conditions for funding', body: conditions([
         ['Audit', 'A clean opinion on 2026 with the buyback liability measured'],
         ['Exchange programme', 'At least 30% of the covered value accepted by 8 February'],
         ['Banks', 'Loans extended to 2029 and the gold stock released, or a bridge before March'],
@@ -195,10 +195,10 @@ function exitChart() {
 function kiotviet() {
   return page({
     file: 'case-kiotviet.html', theme: 'kv', top: ['assets/theses/KiotViet_Growth_Brief.pdf', 'PDF ↗'], primary: ['assets/theses/KiotViet_Growth_Brief.pdf', 'Read the full memo'],
-    title: 'No KiotViet deal at today’s price expectations',
+    title: 'KiotViet at US$45m or less',
     description: 'KiotViet minority growth investment in charts: entry value, competitor pricing, reverse valuation, exit scenarios, sensitivity and terms.',
     screens: [
-      {id: 'question', step: 'Overview', field: true, title: 'No KiotViet deal at today’s<br>price expectations', unit: 'Value today that gives a 25% return, US$ m. The diamond is the probability-weighted value, 72.', body: priceMax()},
+      {id: 'question', step: 'Overview', field: true, title: 'KiotViet at US$45m or less', unit: 'Value today that gives a 25% return, US$ m. The diamond is the probability-weighted value, 72.', body: priceMax()},
       {id: 'market', step: 'Pricing', title: 'Entry-tier pricing', unit: 'VND a month. Most rivals offer a free basic plan; KiotViet still raised list prices 22–35% after July 2023.', body: priceLadder()},
       {id: 'reverse', step: 'Reverse valuation', title: 'Reverse valuation of a US$200m entry', unit: 'Paying shops, thousand. A 25% return needs about US$135m of revenue in 2031.', body: bars([
         ['Base case, 2026E', 330, '330', 'muted'],
@@ -206,7 +206,7 @@ function kiotviet() {
         ['Required at US$200m', [610, 730], '610–730', 'key']
       ], 900)},
       {id: 'exit', step: 'Exit', title: 'Exit value and net cash', unit: 'Money to all shareholders in 2031, US$ m', body: exitChart()},
-      {id: 'sensitivity', step: 'Sensitivity', title: 'Users are not paying shops', unit: 'Value today that gives a 25% return, US$ m, probability-weighted', body: bars([
+      {id: 'sensitivity', step: 'Sensitivity', title: 'How many shops actually pay?', unit: 'Value today that gives a 25% return, US$ m, probability-weighted', body: bars([
         ['As modelled', 72, '72', ''],
         ['Paying shops 30% lower', 59, '59', '', 'Revenue and EBITDA also 30% lower'],
         ['2024 revenue 15% too high', [35, 45], '35–45', 'muted'],
@@ -257,10 +257,10 @@ function heatGrid() {
 function vinamilkValuation() {
   return page({
     file: 'case-vinamilk-valuation.html', theme: 'vnm', top: ['assets/projects/Vinamilk_valuation_report.pdf', 'PDF ↗'], primary: ['assets/projects/Vinamilk_valuation_report.pdf', 'Read the full report'], model: 'assets/projects/Vinamilk_3statement_DCF.xlsx',
-    title: 'The share price assumes Vinamilk will shrink',
+    title: 'Vinamilk’s share price implies declining cash flow',
     description: 'Vinamilk (HOSE: VNM) equity valuation in charts: valuation range, recovery, reverse DCF, scenarios, equity bridge, sensitivity and what would change the view.',
     screens: [
-      {id: 'question', step: 'Overview', field: true, title: 'The share price assumes<br>Vinamilk will shrink', unit: 'Value per share by method, VND thousand. The base case is 72.8, 37% above the close on 25 December 2026.', body: footballField()},
+      {id: 'question', step: 'Overview', field: true, title: 'Vinamilk’s share price implies declining cash flow', unit: 'Value per share by method, VND thousand. The base case is 72.8, 37% above the close on 25 December 2026.', body: footballField()},
       {id: 'results', step: 'Results', title: 'Growth returned in 2026, then slowed', unit: 'Net revenue by quarter, VND bn, Vietnamese standards. From 2021 to 2025 it grew only 1.1% a year.', body: recovery()},
       {id: 'implied', step: 'Reverse DCF', title: 'The market still prices decline', unit: 'Cash flow growth a year after 2031. Brokers use 2.0% to 2.5%; VND 53,200 only works at −2.2%.', body: impliedGrowth()},
       {id: 'scenarios', step: 'Scenarios', title: 'Only the bear case is below the price', unit: 'Value per share, VND. Weighted 25% bear, 50% base and 25% bull, it is 71,007.', body: bigCols([['Bear', 51190, 'Sales +1.5% a year, margin 27.4%'], ['Base', 72777, 'Sales +6.4% to 4.5%, margin 28.9%'], ['Bull', 87284, 'Sales +7.5% to 6.0%, margin 30.0%']], {ref: 53200, refLabel: 'Market price 53,200', max: 100000, warn: (v) => v < 53200, unit: (v) => `VND ${n(v)} a share`})},
@@ -300,10 +300,10 @@ function vinamilkDashboard() {
     title: 'Vinamilk is ahead of its 2026 plan after nine months',
     description: 'Vinamilk (HOSE: VNM) plan against actual in charts: quarterly revenue and profit, profit bridge, cost ratio, gross margin and full-year outlook.',
     screens: [
-      {id: 'question', step: 'Overview', field: true, title: 'Vinamilk is ahead of plan<br>after nine months', unit: 'Net revenue by quarter of 2026 against plan, VND bn. Year to date it is 4,775 above plan. The quarterly split of the annual plan is mine.', body: planChart([['Q1', 13510, 16149], ['Q2', 17469, 18847], ['Q3', 17707, 18465]], 20500, 'revenue', 'Actual revenue was above plan in each of the first three quarters of 2026.')},
+      {id: 'question', step: 'Overview', field: true, title: 'Vinamilk is ahead of plan after nine months', unit: 'Net revenue by quarter of 2026 against plan, VND bn. Year to date it is 4,775 above plan. The quarterly split of the annual plan is mine.', body: planChart([['Q1', 13510, 16149], ['Q2', 17469, 18847], ['Q3', 17707, 18465]], 20500, 'revenue', 'Actual revenue was above plan in each of the first three quarters of 2026.')},
       {id: 'profit', step: 'Profit', title: 'Net profit is 25% above plan', unit: 'Net profit by quarter of 2026, VND bn. Year to date: 8,604 against a plan of 6,877.', body: `<div class="conversion">${columns([['Q1', 1657, 2458], ['Q2', 2599, 3184], ['Q3', 2621, 2962]].map(([q, plan, actual]) => [q, [['profit', plan, `${q} net profit plan: VND ${n(plan)}bn`], ['ocf', actual, `${q} net profit actual: VND ${n(actual)}bn`]]]), {min: 0, max: 3500, label: 'Net profit was above plan in each quarter.'})}
 <p class="legend"><span><i class="k-profit"></i>Plan</span><span><i class="k-ocf"></i>Actual</span></p></div>`},
-      {id: 'bridge', step: 'Profit bridge', title: 'Sales volume did most of the work', unit: 'Profit before tax, first nine months of 2025 to 2026, VND bn', body: waterfall([['9M 2025', 8173, 'total'], ['Higher revenue', 2838], ['Better gross margin', 580], ['Selling and admin', -1419], ['Finance and other', 435], ['9M 2026', 10607, 'total']], {min: 0, max: 13500})},
+      {id: 'bridge', step: 'Profit bridge', title: 'Higher sales volume drove profit growth', unit: 'Profit before tax, first nine months of 2025 to 2026, VND bn', body: waterfall([['9M 2025', 8173, 'total'], ['Higher revenue', 2838], ['Better gross margin', 580], ['Selling and admin', -1419], ['Finance and other', 435], ['9M 2026', 10607, 'total']], {min: 0, max: 13500})},
       {id: 'costs', step: 'Costs', title: 'Costs grew slower than revenue', unit: 'Selling and admin expense as a share of net revenue. It rose 12% over nine months, so it is flagged; the share fell from 25.3% to 24.8%.', body: ratioChart([27.8, 25.0, 23.8, 21.9, 25.9, 24.5, 24.0], 31, 'selling and admin to revenue', 'Selling and admin expense fell from 25.3 to 24.8 percent of revenue, nine months against nine months.', (i) => i > 3 ? 'up' : 'profit')},
       {id: 'margin', step: 'Margin', title: 'Margin slipped in the third quarter', unit: 'Gross margin by quarter. Up from 41.4% to 42.5% over nine months, but milk powder prices are rising.', body: ratioChart([40.3, 42.0, 41.8, 40.4, 42.7, 43.5, 41.4], 49, 'gross margin', 'Gross margin fell from 43.5 percent in the second quarter of 2026 to 41.4 percent in the third.', (i) => i === 6 ? 'down' : i > 3 ? 'up' : 'profit')},
       {id: 'call', step: 'Outlook', field: true, title: '2026 should finish above plan', unit: 'Nine months actual plus my fourth-quarter estimate. In 2025 Vinamilk reached 98.8% of its revenue plan.', body: `<ul class="triggers"><li><strong>VND 72.0tn</strong>revenue, 8% above the plan of 66.5tn</li><li><strong>VND 11.5tn</strong>net profit, 17% above the plan of 9.8tn</li><li><strong>Watch</strong>gross margin, which was 41.4% in the third quarter</li></ul>
@@ -333,11 +333,11 @@ function reportPanels() {
       caption: 'Month-end cash in 2027 without new shares, VND bn', chart: mini.cash(),
       skills: ['Three-statement model', 'Scenario analysis', 'Monthly cash forecast', 'Credit memo'],
       links: [['assets/theses/PNJ_Credit_Note.pdf', 'Read the credit note ↗'], ['assets/projects/PNJ_3statement_scenario_model.xlsx', 'Get the Excel model ↓']]},
-    {cls: 'r-kv', brand: 'KiotViet', meta: 'Private company', page: 'case-kiotviet', headline: 'No KiotViet deal at today’s price expectations',
+    {cls: 'r-kv', brand: 'KiotViet', meta: 'Private company', page: 'case-kiotviet', headline: 'KiotViet at US$45m or less',
       caption: 'Pre-money value, US$ m', chart: mini.bars('The pre-money ceiling is US$45m against US$200 to 300m suggested in 2023.', [['Ceiling', 0, 45, '45', 'key'], ['Suggested in 2023', 200, 300, '200–300']], 340),
       skills: ['Revenue estimate', 'Competitor pricing', 'Valuation range', 'Investment memo'],
       links: [['assets/theses/KiotViet_Growth_Brief.pdf', 'Read the memo ↗']]},
-    {cls: 'r-vnm', brand: 'Vinamilk', meta: 'HOSE: VNM', page: 'case-vinamilk-valuation', headline: 'The share price assumes Vinamilk will shrink',
+    {cls: 'r-vnm', brand: 'Vinamilk', meta: 'HOSE: VNM', page: 'case-vinamilk-valuation', headline: 'Vinamilk’s share price implies declining cash flow',
       caption: 'Value per share against the price, VND thousand', chart: mini.bars('Share price VND 53.2 thousand against values of 51.2 in the bear case, 72.8 in the base case and 87.3 in the bull case.', [['Share price', 0, 53.2, '53.2', 'key'], ['Bear', 0, 51.2, '51.2'], ['Base', 0, 72.8, '72.8'], ['Bull', 0, 87.3, '87.3']], 100),
       skills: ['Three-statement model', 'DCF and WACC', 'Peer multiples', 'Sensitivity analysis'],
       links: [['assets/projects/Vinamilk_valuation_report.pdf', 'Read the report ↗'], ['assets/projects/Vinamilk_3statement_DCF.xlsx', 'Get the Excel model ↓']]},
@@ -357,7 +357,7 @@ ${items.map((r) => `<article class="report ${r.cls}">
 <p class="report-links"><a class="solid" href="${r.page}.html">See the charts ↗</a>${r.links.map(([href, text]) => `<a href="${href}">${text}</a>`).join('')}</p>
 </article>`).join('\n')}
 </div>
-<p class="report-foot">Personal projects built with AI assistance. Not investment advice.</p>
+<p class="report-foot">Independent analysis. Not investment advice.</p>
 </section>`;
 }
 

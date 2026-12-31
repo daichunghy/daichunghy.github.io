@@ -102,3 +102,13 @@ body h1,body h2,body h3,body .pv h2,body .pv h3{font-family:var(--font);font-str
   .mini-row em{font-size:15px}
   .mini-cash{gap:2px}
 }
+
+.reports .report{gap:13px;padding:clamp(20px,2.1vw,30px)}
+.report h3{font-size:clamp(23px,2.15vw,32px)}
+.report figure{min-height:145px;gap:9px}
+.report .mini{min-height:110px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .report{transition:translate .22s}
+ .report:hover{translate:0 -3px}
+ .report h3 a:hover{text-decoration:underline;text-underline-offset:.12em}
+}

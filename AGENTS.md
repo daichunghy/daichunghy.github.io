@@ -28,3 +28,5 @@ This is the active website workspace for Chung Hy Dai's portfolio.
 
 - Before handing off site changes, run `npm run stage:pages` and `npm run check:local`.
 - Use `npm run audit:externals` after changing external links or mirrored media.
+
+- Finance projects and PDFs use each company’s colours, compact charts and direct investment writing. Avoid generic KPI cards and full-screen scroll snapping.

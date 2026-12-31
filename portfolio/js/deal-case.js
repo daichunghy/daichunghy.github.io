@@ -44,8 +44,13 @@ function track() {
   screens.forEach((screen, i) => {
     const top = screen.getBoundingClientRect().top;
     if (top < innerHeight * 0.75) screen.classList.add('seen');
-    if (top < innerHeight * 0.5) current = i;
+    if (top < Math.min(180, innerHeight * 0.3)) current = i;
   });
+  if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) current = steps.length - 1;
+  if (steps[current] && !steps[current].hasAttribute('aria-current')) {
+    const active = steps[current];
+    active.parentElement.scrollLeft = active.offsetLeft - (innerWidth - active.offsetWidth)/2;
+  }
   steps.forEach((step, i) => {
     step.classList.toggle('done', i < current);
     if (i === current) step.setAttribute('aria-current', 'true'); else step.removeAttribute('aria-current');
@@ -54,10 +59,11 @@ function track() {
 addEventListener('scroll', track, {passive: true});
 addEventListener('resize', track);
 requestAnimationFrame(track);
+document.addEventListener('toggle', track, true);
 
 // Left and right arrows move between screens.
 addEventListener('keydown', (event) => {
-  if (event.target.closest?.('input') || !['ArrowRight', 'ArrowLeft'].includes(event.key)) return;
+  if (event.target.closest?.('input,button,summary') || !['ArrowRight', 'ArrowLeft'].includes(event.key)) return;
   const at = steps.findIndex((step) => step.hasAttribute('aria-current'));
   screens[at + (event.key === 'ArrowRight' ? 1 : -1)]?.scrollIntoView();
 });
