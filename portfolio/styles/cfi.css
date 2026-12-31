@@ -1,30 +1,38 @@
-.cfi {margin-top:42px;border-top:1px solid var(--sand);padding-top:28px}
-.cfi h2 {font-size:29px;letter-spacing:-.02em;margin-bottom:24px}
-.cfi-layout {display:grid;grid-template-columns: 42% 1fr;gap:5%;align-items:center}
-.cfi-feature {background:var(--sand);padding:clamp(20px,3vw,34px);color:var(--muted);font-size:14px}
-.cfi .cfi-label {font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red);line-height:1.5}
-.cfi-feature h3 {font-size:clamp(24px,2.4vw,32px);letter-spacing:-.03em;line-height:1.1;margin:12px 0 8px;color:var(--ink);max-width:17ch}
-.cfi a:last-child {color:var(--red);font-weight:600;font-size:14px;white-space:nowrap}
-.cfi a:hover {text-decoration:underline;text-underline-offset:4px}
-.cfi-feature .cfi-preview {display:block;position:relative;margin:22px 0 16px;box-shadow:0 6px 18px #3522091a}
-.cfi-feature img {width:100%;height:auto}
-.cfi-feature .cfi-preview span {position:absolute;top:0;right:0;background:var(--ink);color:white;padding:6px 12px;font-size:13px}
-.cfi-feature .cfi-preview:hover span {background:var(--red)}
-.cfi-list ul {list-style:none;padding:0;margin:12px 0 0}
-.cfi-list ul+h3 {margin-top:36px}
-.cfi-list li {display:flex;align-items:center;gap:14px;border-bottom:1px solid #24272c26}
-.cfi-list li>a:first-child {display:flex;gap:16px;flex:1;align-items:baseline;font-weight:600;line-height:1.35;padding:18px 0}
-.cfi-list span {font:12px monospace;color:var(--muted)}
 .cfi dialog {border:0;background:var(--paper);color:var(--ink);width:min(94vw,1000px);padding:14px 20px;margin:auto}
 .cfi dialog::backdrop {background:#17191ecc}
 .cfi form {display:flex;align-items:center;justify-content:space-between;gap:12px}
 .cfi button {background:none;color:inherit;font-size:26px;width:44px;height:44px}
 .cfi dialog img {margin:10px auto;max-height:72dvh;object-fit:contain}
 html:has(.cfi dialog[open]) {overflow:hidden}
-@media(max-width:800px){
-  .cfi-layout {grid-template-columns:1fr;gap:30px}
-  .cfi-list li>a:first-child {gap:9px;font-size:16px}
-  .cfi-list li {gap:8px}
-  .cfi-list a:last-child {padding:13px 0}
+.cfi {margin-top:40px;padding-top:26px;border-top:1px solid var(--sand)}
+.cfi-head,.cfi-nav,.cfi-caption {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cfi-head {margin-bottom:20px}
+.cfi-head h2 {font-size:clamp(22px,3vw,29px);letter-spacing:-.03em}
+.cfi-head p {font-size:14px;color:var(--muted);margin-top:5px}
+.cfi-nav {font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cfi-nav button {border-radius:50%;border:1px solid #24272c40;display:grid;place-items:center;transition:background .2s,color .2s}
+.cfi-nav button:first-child svg {transform:rotate(180deg)}
+.cfi-nav button:hover,.cfi-nav button:focus-visible {background:var(--ink);color:white}
+.cfi-track {display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;isolation:isolate;overflow:hidden;padding:clamp(18px,3vw,34px) 0;background:var(--sand);touch-action:pan-y pinch-zoom;user-select:none}
+.cfi-preview {grid-area:1/1;width:clamp(410px,44%,480px);max-width:82%;transform:translateX(calc(var(--pos) * 101% + var(--drag,0px))) scale(.87);opacity:.48;box-shadow:0 8px 22px #31271c18;transition:transform .38s ease,opacity .32s ease;cursor:pointer}
+.cfi-preview[aria-current] {transform:translateX(var(--drag,0px));opacity:1;cursor:zoom-in;box-shadow:0 8px 24px #31271c26}
+.cfi-preview img {width:100%;height:auto;pointer-events:none}
+.cfi-track.dragging .cfi-preview,.cfi-preview.wrap {transition:none}
+.cfi-track.dragging .cfi-preview {cursor:grabbing}
+.cfi-preview:focus-visible {outline-offset:-3px}
+.cfi-caption {padding-top:18px}
+.cfi-caption h3 {font-size:clamp(18px,2vw,23px);letter-spacing:-.02em}
+.cfi a[target] {font-size:15px;font-weight:600;color:var(--red);white-space:nowrap}
+.cfi a[target]:hover {text-decoration:underline;text-underline-offset:4px}
+.cfi dialog img {touch-action:pan-y pinch-zoom}
+@media(max-width:620px){
+  .cfi {display:flex;flex-direction:column}
+  .cfi-head {display:contents}
+  .cfi-head p {margin-bottom:14px}
+  .cfi-nav {order:2;align-self:center;gap:20px}
+  .cfi-track {order:1;margin-bottom:12px}
+  .cfi-preview {max-width:78%}
+  .cfi-caption {order:3;flex-direction:column;justify-content:flex-start;gap:6px;text-align:center;min-height:92px;padding-top:10px}
   .cfi dialog {padding:10px}
 }
+@media(prefers-reduced-motion:reduce){.cfi-preview {transition:none}}
