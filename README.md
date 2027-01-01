@@ -20,7 +20,7 @@ Active static portfolio workspace for market research, consumer insights, and ap
 
 ## Deploying Changes
 
-The primary production website is hosted on **GitHub Pages** and deploys automatically via GitHub Actions:
+The primary production website is hosted on **GitHub Pages** and deploys automatically via GitHub Actions. Pull requests targeting main run the same build and security checks without uploading a Pages artifact or deploying. Production deployment is limited to main:
 1. Make and verify changes locally (e.g. `npm run preview` and `npm run check:local`).
 2. Stage and commit changes:
    ```bash
